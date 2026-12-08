@@ -1,0 +1,3 @@
+import { PageHeader } from "../../../components/ui/PageHeader";
+import { SectionCard } from "../../../components/ui/SectionCard";
+export function SettingsPage() { return <><PageHeader title="Paramètres" description="Configurez les préférences et référentiels de l'application."/><SectionCard title="Préférences générales"><p className="settings-line"><span>Devise de référence</span><strong>Franc CFA (XOF)</strong></p><p className="settings-line"><span>Fuseau horaire</span><strong>Africa/Dakar</strong></p><p className="settings-line"><span>Format de date</span><strong>JJ/MM/AAAA</strong></p></SectionCard></>; }
