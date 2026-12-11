@@ -1,4 +1,5 @@
 import { NavLink } from "react-router-dom";
+import { Button } from "../ui/Button";
 
 import {
   LayoutDashboard,
@@ -115,12 +116,11 @@ export function Sidebar() {
           </div>
         </div>
 
-        <button
-          aria-label="Réduire le menu"
-          className="hidden text-slate-400 hover:text-slate-700 lg:block"
-        >
-          <ChevronLeft size={17} />
-        </button>
+        <div className="hidden lg:block">
+          <Button variant="icon" size="icon" aria-label="Réduire le menu">
+            <ChevronLeft size={17} />
+          </Button>
+        </div>
       </div>
 
       {/* NAVIGATION */}

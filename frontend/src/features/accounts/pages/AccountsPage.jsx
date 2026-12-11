@@ -1,38 +1,23 @@
 
 import { useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   Plus, Landmark, Smartphone, Wallet, Eye, Pencil,
   Archive, CheckCircle2, Clock, RefreshCw, X
 } from "lucide-react";
-
-const initialAccounts = [
-  { id: 1, company: "Volkeno", name: "Banque principale SGBS", bank: "Société Générale Sénégal", type: "Compte bancaire", reference: "SN08 •••• •••• 4821", balance: 4850000, verified: "22/11/2026", status: "Rapproché", operations: 13 },
-  { id: 2, company: "Volkeno", name: "Banque projets CBAO", bank: "CBAO Attijariwafa Bank", type: "Compte bancaire", reference: "SN12 •••• •••• 9104", balance: 1450000, verified: "12/11/2026", status: "À vérifier", operations: 2 },
-  { id: 3, company: "Volkeno", name: "Wave Business", bank: "Wave Digital Finance", type: "Compte Wave", reference: "+221 77 ••• 42 10", balance: 1120000, verified: "24/11/2026", status: "Rapproché", operations: 5 },
-  { id: 4, company: "Bakeli", name: "Caisse principale", bank: "Bakeli School", type: "Caisse", reference: "CAISSE •••• 001", balance: 1200000, verified: "21/11/2026", status: "Rapproché", operations: 8 },
-  { id: 5, company: "Volkeno", name: "Compte exploitation", bank: "Banque Atlantique", type: "Compte bancaire", reference: "SN25 •••• •••• 5520", balance: 1100000, verified: "20/11/2026", status: "À vérifier", operations: 4 },
-  { id: 6, company: "Bakeli", name: "Caisse formation", bank: "Bakeli Work", type: "Caisse", reference: "CAISSE •••• 002", balance: 950000, verified: "19/11/2026", status: "Rapproché", operations: 6 },
-  { id: 7, company: "Volkeno", name: "Orange Money", bank: "Orange Money", type: "Mobile Money", reference: "+221 77 ••• 18 20", balance: 900000, verified: "18/11/2026", status: "Rapproché", operations: 7 },
-  { id: 8, company: "Bakeli", name: "Compte projets", bank: "CBAO", type: "Compte bancaire", reference: "SN19 •••• •••• 7741", balance: 850000, verified: "17/11/2026", status: "À vérifier", operations: 3 },
-  { id: 9, company: "Volkeno", name: "Caisse secondaire", bank: "Volkeno", type: "Caisse", reference: "CAISSE •••• 003", balance: 800000, verified: "16/11/2026", status: "Rapproché", operations: 5 },
-  { id: 10, company: "Bakeli", name: "Wave Bakeli", bank: "Wave Digital Finance", type: "Compte Wave", reference: "+221 76 ••• 30 11", balance: 750000, verified: "15/11/2026", status: "Rapproché", operations: 5 },
-  { id: 11, company: "Volkeno", name: "Compte épargne", bank: "Société Générale", type: "Compte bancaire", reference: "SN33 •••• •••• 6022", balance: 700000, verified: "14/11/2026", status: "À vérifier", operations: 2 },
-  { id: 12, company: "Bakeli", name: "Caisse campus", bank: "Bakeli School", type: "Caisse", reference: "CAISSE •••• 004", balance: 650000, verified: "13/11/2026", status: "Rapproché", operations: 4 },
-  { id: 13, company: "Volkeno", name: "Orange Money Pro", bank: "Orange Money", type: "Mobile Money", reference: "+221 78 ••• 12 45", balance: 600000, verified: "11/11/2026", status: "Rapproché", operations: 3 },
-  { id: 14, company: "Bakeli", name: "Caisse administrative", bank: "Bakeli Work", type: "Caisse", reference: "CAISSE •••• 005", balance: 530000, verified: "10/11/2026", status: "À vérifier", operations: 2 },
-  { id: 15, company: "Volkeno", name: "Compte réserve", bank: "Banque Atlantique", type: "Compte bancaire", reference: "SN45 •••• •••• 1130", balance: 1530000, verified: "09/11/2026", status: "Rapproché", operations: 9 },
-];
+import { Button } from "../../../components/ui/Button";
+import { initialAccounts } from "../data/accounts";
 
 const money = (value) =>
   `${new Intl.NumberFormat("fr-FR").format(value)} FCFA`;
 
 export function AccountsPage() {
+  const navigate = useNavigate();
   const [accounts, setAccounts] = useState(initialAccounts);
   const [company, setCompany] = useState("Toutes les entreprises");
   const [type, setType] = useState("Tous les types");
   const [reconciliation, setReconciliation] = useState("Actifs uniquement");
   const [modal, setModal] = useState(false);
-  const [selected, setSelected] = useState(null);
   const [form, setForm] = useState({
     company: "Volkeno",
     name: "",
@@ -84,12 +69,12 @@ export function AccountsPage() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button onClick={() => setReconciliation("À vérifier")} className="flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium hover:bg-slate-50">
+          <Button size="sm" onClick={() => setReconciliation("À vérifier")}>
             <RefreshCw size={14} /> Rapprocher un compte
-          </button>
-          <button onClick={() => setModal(true)} className="flex h-9 items-center gap-2 rounded-lg bg-teal-600 px-4 text-xs font-semibold text-white hover:bg-teal-700">
+          </Button>
+          <Button variant="primary" size="sm" onClick={() => setModal(true)}>
             <Plus size={16} /> Nouveau compte
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -123,7 +108,7 @@ export function AccountsPage() {
         </label>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 2xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
         {visibleAccounts.map((account) => {
           const isMobile = account.type !== "Compte bancaire";
           const Icon = account.type === "Caisse" ? Wallet : isMobile ? Smartphone : Landmark;
@@ -163,9 +148,9 @@ export function AccountsPage() {
                   <p className="mt-1 text-[10px] text-slate-500">{account.operations} op. ce mois</p>
                 </div>
                 <div className="flex items-center gap-1">
-                  <button title="Marquer comme rapproché" onClick={() => updateAccount(account.id)} className="rounded-md p-2 text-slate-500 hover:bg-slate-100"><Pencil size={16} /></button>
-                  <button title="Archiver" onClick={() => setAccounts((current) => current.filter((item) => item.id !== account.id))} className="rounded-md p-2 text-slate-500 hover:bg-slate-100"><Archive size={16} /></button>
-                  <button onClick={() => setSelected(account)} className="flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 px-3 text-xs font-medium hover:bg-slate-50"><Eye size={14} /> Détails</button>
+                  <Button variant="icon" size="icon" title="Marquer comme rapproché" aria-label="Marquer comme rapproché" onClick={() => updateAccount(account.id)}><Pencil size={16} /></Button>
+                  <Button variant="icon" size="icon" title="Archiver" aria-label="Archiver" onClick={() => setAccounts((current) => current.filter((item) => item.id !== account.id))}><Archive size={16} /></Button>
+                  <Button size="xs" onClick={() => navigate(`/accounts/${account.id}`, { state: { account } })}><Eye size={14} /> Détails</Button>
                 </div>
               </div>
             </article>
@@ -177,35 +162,24 @@ export function AccountsPage() {
         <div className="rounded-xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500">Aucun compte ne correspond aux filtres sélectionnés.</div>
       )}
 
-      {(modal || selected) && (
+      {modal && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/40 p-4">
           <div className="w-full max-w-lg rounded-xl bg-white p-5 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="font-semibold">{selected ? "Détails du compte" : "Nouveau compte"}</h2>
-              <button onClick={() => { setModal(false); setSelected(null); }} className="rounded-lg p-2 hover:bg-slate-100"><X size={18} /></button>
+              <h2 className="font-semibold">Nouveau compte</h2>
+              <Button variant="icon" size="icon" aria-label="Fermer" onClick={() => setModal(false)}><X size={18} /></Button>
             </div>
-            {selected ? (
-              <div className="space-y-3 text-sm">
-                <p><span className="text-slate-500">Compte :</span> {selected.name}</p>
-                <p><span className="text-slate-500">Entreprise :</span> {selected.company}</p>
-                <p><span className="text-slate-500">Établissement :</span> {selected.bank}</p>
-                <p><span className="text-slate-500">Référence :</span> {selected.reference}</p>
-                <p><span className="text-slate-500">Solde :</span> <strong>{money(selected.balance)}</strong></p>
-                <p><span className="text-slate-500">Rapprochement :</span> {selected.status}</p>
+            <form onSubmit={saveAccount} className="grid gap-3">
+              <input required placeholder="Nom du compte" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="h-10 rounded-lg border px-3 text-sm" />
+              <input required placeholder="Banque ou établissement" value={form.bank} onChange={(e) => setForm({ ...form, bank: e.target.value })} className="h-10 rounded-lg border px-3 text-sm" />
+              <div className="grid grid-cols-2 gap-3">
+                <select value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} className="h-10 rounded-lg border px-3 text-sm"><option>Volkeno</option><option>Bakeli</option></select>
+                <select value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })} className="h-10 rounded-lg border px-3 text-sm"><option>Compte bancaire</option><option>Compte Wave</option><option>Mobile Money</option><option>Caisse</option></select>
               </div>
-            ) : (
-              <form onSubmit={saveAccount} className="grid gap-3">
-                <input required placeholder="Nom du compte" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="h-10 rounded-lg border px-3 text-sm" />
-                <input required placeholder="Banque ou établissement" value={form.bank} onChange={(e) => setForm({ ...form, bank: e.target.value })} className="h-10 rounded-lg border px-3 text-sm" />
-                <div className="grid grid-cols-2 gap-3">
-                  <select value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} className="h-10 rounded-lg border px-3 text-sm"><option>Volkeno</option><option>Bakeli</option></select>
-                  <select value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })} className="h-10 rounded-lg border px-3 text-sm"><option>Compte bancaire</option><option>Compte Wave</option><option>Mobile Money</option><option>Caisse</option></select>
-                </div>
-                <input placeholder="Référence du compte" value={form.reference} onChange={(e) => setForm({ ...form, reference: e.target.value })} className="h-10 rounded-lg border px-3 text-sm" />
-                <input type="number" min="0" placeholder="Solde initial en FCFA" value={form.balance} onChange={(e) => setForm({ ...form, balance: e.target.value })} className="h-10 rounded-lg border px-3 text-sm" />
-                <button type="submit" className="mt-2 h-10 rounded-lg bg-teal-600 text-sm font-semibold text-white hover:bg-teal-700">Enregistrer le compte</button>
-              </form>
-            )}
+              <input placeholder="Référence du compte" value={form.reference} onChange={(e) => setForm({ ...form, reference: e.target.value })} className="h-10 rounded-lg border px-3 text-sm" />
+              <input type="number" min="0" placeholder="Solde initial en FCFA" value={form.balance} onChange={(e) => setForm({ ...form, balance: e.target.value })} className="h-10 rounded-lg border px-3 text-sm" />
+              <Button type="submit" variant="primary" className="mt-2 w-full">Enregistrer le compte</Button>
+            </form>
           </div>
         </div>
       )}

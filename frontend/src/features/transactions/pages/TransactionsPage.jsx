@@ -4,6 +4,7 @@ import {
   Plus, Search, Filter, Download, Upload, FileSpreadsheet,
   X, ArrowDownLeft, ArrowUpRight
 } from "lucide-react";
+import { Button } from "../../../components/ui/Button";
 
 const initialTransactions = [
   { id: 1, date: "24/11/2026", reference: "EF-202611-0281", label: "Locations espaces coworking Daka...", detail: "Membres Bakeli Work", type: "Encaissement", category: "Autres encaissements", company: "Bakeli", business: "Bakeli Work · PRJ-BKL-11", account: "Bakeli School — Caisse D...", amount: 110000, direction: "Entrée", internal: false },
@@ -130,12 +131,12 @@ export function TransactionsPage() {
             <Upload size={14} /> Importer
             <input type="file" accept=".csv,text/csv" onChange={importCSV} className="hidden" />
           </label>
-          <button onClick={exportCSV} className="flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium hover:bg-slate-50">
+          <Button size="sm" onClick={exportCSV}>
             <Download size={14} /> Exporter
-          </button>
-          <button onClick={() => setShowForm(true)} className="flex h-9 items-center gap-2 rounded-lg bg-teal-600 px-4 text-xs font-semibold text-white hover:bg-teal-700">
+          </Button>
+          <Button variant="primary" size="sm" onClick={() => setShowForm(true)}>
             <Plus size={16} /> Ajouter
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -164,9 +165,9 @@ export function TransactionsPage() {
             <option value="recent">Plus récentes</option>
             <option value="old">Plus anciennes</option>
           </select>
-          <button onClick={() => setShowFilters(!showFilters)} className={`flex h-10 items-center justify-center gap-2 rounded-lg border px-4 text-xs font-medium ${showFilters ? "border-teal-200 bg-teal-50 text-teal-700" : "border-slate-200 hover:bg-slate-50"}`}>
+          <Button variant="filter" size="md" active={showFilters} aria-pressed={showFilters} onClick={() => setShowFilters(!showFilters)}>
             <Filter size={15} /> Filtres
-          </button>
+          </Button>
         </div>
 
         {showFilters && (
@@ -245,7 +246,7 @@ export function TransactionsPage() {
           <div className="w-full max-w-lg rounded-xl bg-white p-5 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="font-semibold">Ajouter une transaction</h2>
-              <button onClick={() => setShowForm(false)} className="rounded-lg p-2 hover:bg-slate-100"><X size={18} /></button>
+              <Button variant="icon" size="icon" aria-label="Fermer" onClick={() => setShowForm(false)}><X size={18} /></Button>
             </div>
             <form onSubmit={addTransaction} className="grid gap-3">
               <input required placeholder="Libellé de l'opération" value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value })} className="h-10 rounded-lg border px-3 text-sm" />
@@ -258,7 +259,7 @@ export function TransactionsPage() {
                 <select value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} className="h-10 rounded-lg border px-3 text-sm"><option>Volkeno</option><option>Bakeli</option></select>
                 <select value={form.account} onChange={(e) => setForm({ ...form, account: e.target.value })} className="h-10 rounded-lg border px-3 text-sm"><option>Volkeno — Banque principale</option><option>Wave Business</option><option>Bakeli School — Caisse D...</option></select>
               </div>
-              <button type="submit" className="mt-2 h-10 rounded-lg bg-teal-600 text-sm font-semibold text-white hover:bg-teal-700">Enregistrer l'opération</button>
+              <Button type="submit" variant="primary" className="mt-2 w-full">Enregistrer l'opération</Button>
             </form>
           </div>
         </div>

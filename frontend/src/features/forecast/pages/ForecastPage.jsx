@@ -18,6 +18,7 @@ import {
   Tooltip,
   ReferenceLine,
 } from "recharts";
+import { Button } from "../../../components/ui/Button";
 
 const formatMoney = (value) =>
   `${new Intl.NumberFormat("fr-FR").format(value)} FCFA`;
@@ -140,27 +141,27 @@ export function ForecastPage() {
           {/* HORIZONS */}
           <div className="flex rounded-lg bg-slate-100 p-1">
             {[7, 30, 60, 90].map((days) => (
-              <button
+              <Button
                 key={days}
+                variant="segment"
+                size="auto"
+                active={horizon === days}
+                aria-pressed={horizon === days}
                 onClick={() => setHorizon(days)}
-                className={`rounded-md px-3 py-2 text-xs transition ${
-                  horizon === days
-                    ? "bg-white font-semibold text-slate-900 shadow-sm"
-                    : "text-slate-500 hover:text-slate-800"
-                }`}
               >
                 {days} jours
-              </button>
+              </Button>
             ))}
           </div>
 
-          <button
+          <Button
             onClick={() => setShowCalendar(!showCalendar)}
-            className="flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium hover:bg-slate-50"
+            size="sm"
+            aria-pressed={showCalendar}
           >
             <CalendarDays size={15} />
             Calendrier financier
-          </button>
+          </Button>
         </div>
       </div>
 

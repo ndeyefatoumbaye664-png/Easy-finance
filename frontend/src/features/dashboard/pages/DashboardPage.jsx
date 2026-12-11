@@ -25,6 +25,7 @@ import {
   LineChart,
   Line,
 } from "recharts";
+import { Button } from "../../../components/ui/Button";
 
 /* =========================
    DONNÉES DE DÉMONSTRATION
@@ -209,20 +210,20 @@ export function DashboardPage() {
         </div>
 
         <div className="flex flex-wrap gap-2 mt-8">
-          <button className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50">
+          <Button size="md">
             <RefreshCw size={15} />
             Actualiser
-          </button>
+          </Button>
 
-          <button className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50">
+          <Button size="md">
             <Download size={15} />
             Exporter
-          </button>
+          </Button>
 
-          <button className="flex items-center gap-2 rounded-lg bg-teal-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-teal-700">
+          <Button variant="primary" size="md">
             <Plus size={16} />
             Nouvelle opération
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -518,9 +519,9 @@ export function DashboardPage() {
           title="Situation par entreprise"
           description="Synthèse calculée à partir des comptes et opérations validées"
           action={
-            <button className="text-xs font-semibold text-teal-600 hover:text-teal-700">
+            <Button variant="text" size="auto">
               Rapport complet
-            </button>
+            </Button>
           }
         >
           <div className="flex items-center justify-between gap-3 border-b border-slate-100 py-4">
@@ -568,9 +569,9 @@ export function DashboardPage() {
           title="Alertes financières"
           description="Éléments nécessitant votre attention"
           action={
-            <button className="text-xs font-semibold text-teal-600 hover:text-teal-700">
+            <Button variant="text" size="auto">
               Tout voir
-            </button>
+            </Button>
           }
         >
           <div className="flex items-start gap-3 border-b border-slate-100 py-4">

@@ -6,6 +6,7 @@ import {
   Building2,
   CalendarDays,
 } from "lucide-react";
+import { Button } from "../ui/Button";
 
 export function Topbar() {
   return (
@@ -13,10 +14,12 @@ export function Topbar() {
       {/* Sélection de l'entreprise et du groupe */}
       <div className="flex min-w-0 flex-1 items-center gap-2">
 
-        <button className="hidden shrink-0 items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-600 transition hover:bg-slate-100 lg:flex">
-          <Building2 size={15} className="text-teal-600" />
-          Volkeno Group
-        </button>
+        <div className="hidden lg:block">
+          <Button variant="soft" size="auto" className="shrink-0 px-3 py-2 text-xs font-medium">
+            <Building2 size={15} className="text-teal-600" />
+            Volkeno Group
+          </Button>
+        </div>
 
         <div className="hidden min-w-0 max-w-60 lg:block">
           <select
@@ -44,48 +47,51 @@ export function Topbar() {
       {/* Actions */}
       <div className="flex shrink-0 items-center gap-2">
 
-        <button
-          aria-label="Rechercher"
-          className="hidden h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-500 transition hover:bg-slate-50 sm:flex"
-        >
-          <Search size={18} />
-        </button>
+        <div className="hidden sm:block">
+          <Button variant="iconOutline" size="iconLg" aria-label="Rechercher">
+            <Search size={18} />
+          </Button>
+        </div>
 
-        <button
+        <Button
+          variant="iconOutline"
+          size="iconLg"
           aria-label="Notifications"
-          className="relative flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:bg-slate-50"
+          className="relative"
         >
           <Bell size={19} />
 
           <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white">
             5
           </span>
-        </button>
+        </Button>
 
         {/* Profil */}
-        <button className="hidden items-center gap-2 rounded-lg border border-slate-200 px-2 py-1.5 text-left transition hover:bg-slate-50 sm:flex">
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-teal-100 text-xs font-bold text-teal-700">
-            NF
-          </span>
-
-          <span className="hidden min-w-0 lg:block">
-            <span className="block max-w-36 truncate text-xs font-semibold text-slate-800">
-              Administrateur
+        <div className="hidden sm:block">
+          <Button variant="secondary" size="auto" className="gap-2 px-2 py-1.5 text-left">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-teal-100 text-xs font-bold text-teal-700">
+              NF
             </span>
 
-            <span className="block text-[10px] text-slate-400">
-              Directeur général
-            </span>
-          </span>
+            <span className="hidden min-w-0 lg:block">
+              <span className="block max-w-36 truncate text-xs font-semibold text-slate-800">
+                Administrateur
+              </span>
 
-          <ChevronDown size={14} className="text-slate-400" />
-        </button>
+              <span className="block text-[10px] text-slate-400">
+                Directeur général
+              </span>
+            </span>
+
+            <ChevronDown size={14} className="text-slate-400" />
+          </Button>
+        </div>
 
         {/* Nouvelle opération */}
-        <button className="flex h-10 items-center gap-2 whitespace-nowrap rounded-lg bg-teal-600 px-3 text-xs font-semibold text-white shadow-sm transition hover:bg-teal-700 sm:px-4">
+        <Button variant="primary" size="toolbar" className="whitespace-nowrap shadow-sm sm:px-4">
           <Plus size={16} />
           <span className="hidden sm:inline">Nouvelle opération</span>
-        </button>
+        </Button>
 
       </div>
     </header>
