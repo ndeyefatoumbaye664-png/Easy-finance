@@ -1,18 +1,21 @@
+
 import {
   Bell,
   Search,
   ChevronDown,
   Plus,
   Building2,
-  CalendarDays,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 export function Topbar() {
+  const navigate = useNavigate();
+
   return (
-<header className="fixed left-[244px] right-0 top-0 z-40 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 md:px-6">
+    <header className="fixed left-[244px] right-0 top-0 z-40 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 md:px-6">
+
       {/* Sélection de l'entreprise et du groupe */}
       <div className="flex min-w-0 flex-1 items-center gap-2">
-
         <button className="hidden shrink-0 items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-600 transition hover:bg-slate-100 lg:flex">
           <Building2 size={15} className="text-teal-600" />
           Volkeno Group
@@ -44,6 +47,7 @@ export function Topbar() {
       {/* Actions */}
       <div className="flex shrink-0 items-center gap-2">
 
+        {/* Recherche */}
         <button
           aria-label="Rechercher"
           className="hidden h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-500 transition hover:bg-slate-50 sm:flex"
@@ -51,9 +55,13 @@ export function Topbar() {
           <Search size={18} />
         </button>
 
+        {/* Notifications */}
         <button
+          type="button"
           aria-label="Notifications"
-          className="relative flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:bg-slate-50"
+          title="Centre de notifications"
+          onClick={() => navigate("/notifications")}
+          className="relative flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:bg-teal-50 hover:text-teal-700"
         >
           <Bell size={19} />
 
