@@ -1,19 +1,22 @@
+
 import {
   Bell,
   Search,
   ChevronDown,
   Plus,
   Building2,
-  CalendarDays,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { Button } from "../ui/Button";
 
 export function Topbar() {
+  const navigate = useNavigate();
+
   return (
-<header className="fixed left-[244px] right-0 top-0 z-40 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 md:px-6">
+    <header className="fixed left-[244px] right-0 top-0 z-40 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 md:px-6">
+
       {/* Sélection de l'entreprise et du groupe */}
       <div className="flex min-w-0 flex-1 items-center gap-2">
-
         <div className="hidden lg:block">
           <Button variant="soft" size="auto" className="shrink-0 px-3 py-2 text-xs font-medium">
             <Building2 size={15} className="text-teal-600" />
@@ -57,6 +60,8 @@ export function Topbar() {
           variant="iconOutline"
           size="iconLg"
           aria-label="Notifications"
+          title="Centre de notifications"
+          onClick={() => navigate("/notifications")}
           className="relative"
         >
           <Bell size={19} />

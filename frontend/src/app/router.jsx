@@ -15,7 +15,7 @@ import { ImportsPage } from "../features/imports/pages/ImportsPage";
 import { UsersPage } from "../features/administration/pages/UsersPage";
 import { SettingsPage } from "../features/settings/pages/SettingsPage";
 import { NotFoundPage } from "../features/misc/pages/NotFoundPage";
-
+import NotificationsPage from "../features/notifications/pages/NotificationsPage";
 export function AppRouter() {
   return (
     <Routes>
@@ -29,6 +29,7 @@ export function AppRouter() {
         <Route path="/transfers" element={<TransfersPage />} />
         <Route path="/reconciliation" element={<ReconciliationPage />} />
         <Route path="/receivables" element={<ReceivablesPage />} />
+        <Route path="/notifications" element={<NotificationsPage />} />
         <Route path="/payables" element={<PayablesPage />} />
         <Route path="/forecast" element={<ForecastPage />} />
         <Route path="/reports" element={<ReportsPage />} />
