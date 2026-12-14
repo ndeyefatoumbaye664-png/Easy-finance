@@ -19,9 +19,8 @@ import {
   ReferenceLine,
 } from "recharts";
 import { Button } from "../../../components/ui/Button";
-
-const formatMoney = (value) =>
-  `${new Intl.NumberFormat("fr-FR").format(value)} FCFA`;
+import { MetricCard } from "../../../components/ui/MetricCard";
+import { formatFCFA as formatMoney } from "../../../utils/formatCurrency";
 
 const chartData = [
   { period: "J-15", actual: 16800000, forecast: null },
@@ -78,27 +77,15 @@ const forecastRows = [
   },
 ];
 
-function StatCard({ title, amount, detail, positive = false }) {
+function ForecastMetricCard({ title, amount, detail, positive = false }) {
   return (
-    <div className="min-h-[104px] rounded-xl border border-slate-200 bg-white p-4">
-      <p className="text-[11px] font-medium text-slate-500">
-        {title}
-      </p>
-
-      <p
-        className={`mt-2 font-mono text-[21px] font-semibold tracking-tight ${
-          positive ? "text-emerald-600" : "text-slate-900"
-        }`}
-      >
-        {formatMoney(amount)}
-      </p>
-
-      {detail && (
-        <p className="mt-1 text-[10px] text-slate-500">
-          {detail}
-        </p>
-      )}
-    </div>
+    <MetricCard
+      variant="forecast"
+      title={title}
+      value={formatMoney(amount)}
+      detail={detail}
+      tone={positive ? "positive" : "default"}
+    />
   );
 }
 
@@ -232,47 +219,47 @@ export function ForecastPage() {
       {/* INDICATEURS FINANCIERS */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
 
-        <StatCard
+        <ForecastMetricCard
           title="Trésorerie actuelle"
           amount={18450000}
         />
 
-        <StatCard
+        <ForecastMetricCard
           title="Trésorerie non affectée"
           amount={15450000}
           positive
         />
 
-        <StatCard
+        <ForecastMetricCard
           title="Fonds réservés"
           amount={3000000}
         />
 
-        <StatCard
+        <ForecastMetricCard
           title="Encaissements prévisionnels"
           amount={15000000}
           detail="+ 18 600 000 FCFA incertains"
           positive
         />
 
-        <StatCard
+        <ForecastMetricCard
           title="Décaissements prévisionnels"
           amount={13525000}
         />
 
-        <StatCard
+        <ForecastMetricCard
           title={`Trésorerie finale (${horizon}j)`}
           amount={19925000}
           positive
         />
 
-        <StatCard
+        <ForecastMetricCard
           title="Point bas de trésorerie"
           amount={17125000}
           detail="Prévu vers le 03/12/2026"
         />
 
-        <StatCard
+        <ForecastMetricCard
           title="Besoin de financement potentiel"
           amount={0}
           detail="Couverture suffisante"

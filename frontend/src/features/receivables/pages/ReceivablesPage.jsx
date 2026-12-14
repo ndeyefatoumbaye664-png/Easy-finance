@@ -9,11 +9,11 @@ import {
   CheckCircle2,
   Info,
 } from "lucide-react";
-
+import { Button } from "../../../components/ui/Button";
+import { MetricCard } from "../../../components/ui/MetricCard";
 import { PageHeader } from "../../../components/ui/PageHeader";
-
-const formatMoney = (value) =>
-  new Intl.NumberFormat("fr-FR").format(value);
+import { StatusIndicator } from "../../../components/ui/StatusIndicator";
+import { formatNumber as formatMoney } from "../../../utils/formatCurrency";
 
 const receivables = [
   {
@@ -132,7 +132,7 @@ const statusStyles = {
   "Litige": "text-red-600",
 };
 
-function Status({ status }) {
+function ReceivableStatus({ status }) {
   const Icon =
     status === "Réglé"
       ? CheckCircle2
@@ -143,34 +143,12 @@ function Status({ status }) {
           : Info;
 
   return (
-    <span
-      className={`inline-flex items-center gap-1.5 whitespace-nowrap font-medium ${
-        statusStyles[status] || "text-slate-600"
-      }`}
-    >
-      <Icon size={13} />
-      {status}
-    </span>
-  );
-}
-
-function MetricCard({ title, value, color = "text-slate-900", detail }) {
-  return (
-    <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-4">
-      <p className="text-[11px] font-medium text-slate-500">
-        {title}
-      </p>
-
-      <p className={`mt-2 font-mono text-[20px] font-semibold leading-tight ${color}`}>
-        {value}
-      </p>
-
-      {detail && (
-        <p className="mt-2 text-[10px] text-slate-500">
-          {detail}
-        </p>
-      )}
-    </div>
+    <StatusIndicator
+      status={status}
+      icon={Icon}
+      iconSize={13}
+      colorClassName={statusStyles[status] || "text-slate-600"}
+    />
   );
 }
 
@@ -204,23 +182,24 @@ export function ReceivablesPage() {
         description="Suivi des factures à encaisser · Une créance non encaissée ne modifie pas la trésorerie réelle"
         action={
           <div className="flex flex-wrap items-center gap-2">
-            <button
+            <Button
+              size="sm"
               type="button"
               onClick={() => alert("Fonction d'import Excel à connecter.")}
-              className="inline-flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
             >
               <FileUp size={15} />
               Importer depuis Excel
-            </button>
+            </Button>
 
-            <button
+            <Button
+              variant="primary"
+              size="sm"
               type="button"
               onClick={() => alert("Formulaire de nouvelle créance à connecter.")}
-              className="inline-flex h-9 items-center gap-2 rounded-lg bg-teal-600 px-4 text-xs font-semibold text-white transition hover:bg-teal-700"
             >
               <Plus size={16} />
               Nouvelle créance
-            </button>
+            </Button>
           </div>
         }
       />
@@ -236,7 +215,7 @@ export function ReceivablesPage() {
         <MetricCard
           title="Créances échues (en retard)"
           value={<>18 600 000<br />FCFA</>}
-          color="text-red-600"
+          tone="danger"
         />
 
         <MetricCard
@@ -247,7 +226,7 @@ export function ReceivablesPage() {
         <MetricCard
           title="Attendus à 30 jours"
           value={<>15 000 000<br />FCFA</>}
-          color="text-emerald-600"
+          tone="positive"
         />
 
         <MetricCard
@@ -439,7 +418,7 @@ export function ReceivablesPage() {
                   </td>
 
                   <td className="px-4 py-3">
-                    <Status status={item.status} />
+                    <ReceivableStatus status={item.status} />
                   </td>
 
                   <td className="px-4 py-3 whitespace-nowrap text-slate-500">

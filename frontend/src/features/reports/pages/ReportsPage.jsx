@@ -83,8 +83,7 @@ const expenses = [
   { name: "Fournitures", montant: 700000 },
 ];
 
-const formatFCFA = (value) =>
-  `${new Intl.NumberFormat("fr-FR").format(value)} FCFA`;
+import { formatFCFA } from "../../../utils/formatCurrency";
 
 export function ReportsPage() {
   const exportExcel = () => {

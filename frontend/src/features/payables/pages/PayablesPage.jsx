@@ -9,7 +9,11 @@ import {
   AlertCircle,
   CheckCircle2,
 } from "lucide-react";
+import { Button } from "../../../components/ui/Button";
+import { MetricCard } from "../../../components/ui/MetricCard";
 import { PageHeader } from "../../../components/ui/PageHeader";
+import { StatusIndicator } from "../../../components/ui/StatusIndicator";
+import { formatNumber as formatMoney } from "../../../utils/formatCurrency";
 
 const engagements = [
   {
@@ -129,31 +133,13 @@ const recurringExpenses = [
   },
 ];
 
-const formatMoney = (amount) =>
-  new Intl.NumberFormat("fr-FR").format(amount);
-
-function StatCard({ title, value, subtitle, color = "text-slate-900" }) {
-  return (
-    <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-4">
-      <p className="mb-2 text-xs text-slate-500">{title}</p>
-      <p className={`font-mono text-xl font-semibold leading-7 ${color}`}>
-        {value}
-      </p>
-      {subtitle && (
-        <p className="mt-1 text-[11px] text-slate-400">{subtitle}</p>
-      )}
-    </div>
-  );
-}
-
-function StatusBadge({ status }) {
-  const styles = {
+function EngagementStatus({ status }) {
+  const statusStyles = {
     Confirmé: "text-blue-600",
     "Partiellement payé": "text-amber-600",
     "En retard": "text-red-600",
     Payé: "text-emerald-600",
   };
-
   const Icon =
     status === "En retard"
       ? AlertCircle
@@ -164,14 +150,12 @@ function StatusBadge({ status }) {
           : Info;
 
   return (
-    <span
-      className={`inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-medium ${
-        styles[status] || "text-slate-500"
-      }`}
-    >
-      <Icon size={14} />
-      {status}
-    </span>
+    <StatusIndicator
+      status={status}
+      icon={Icon}
+      colorClassName={statusStyles[status] || "text-slate-500"}
+      textClassName="text-xs"
+    />
   );
 }
 
@@ -212,19 +196,21 @@ export function PayablesPage() {
         title="Dettes et engagements"
         description="Salaires, loyers, fournisseurs, impôts et charges récurrentes"
         action={
-          <button
+          <Button
+            variant="primary"
+            size="sm"
             type="button"
-            className="inline-flex h-10 items-center gap-2 rounded-lg bg-teal-600 px-4 text-xs font-semibold text-white transition hover:bg-teal-700"
           >
             <Plus size={16} />
             Nouvel engagement
-          </button>
+          </Button>
         }
       />
 
       {/* Indicateurs financiers */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
-        <StatCard
+        <MetricCard
+          variant="payables"
           title="Total restant à payer"
           value={
             <>
@@ -234,17 +220,20 @@ export function PayablesPage() {
             </>
           }
         />
-        <StatCard
+        <MetricCard
+          variant="payables"
           title="Montants échus (en retard)"
           value="1 040 000 FCFA"
-          color="text-red-600"
+          tone="danger"
         />
-        <StatCard
+        <MetricCard
+          variant="payables"
           title="À payer sous 7 jours"
           value="7 590 000 FCFA"
-          color="text-amber-600"
+          tone="warning"
         />
-        <StatCard
+        <MetricCard
+          variant="payables"
           title="À payer sous 30 jours"
           value={
             <>
@@ -254,10 +243,11 @@ export function PayablesPage() {
             </>
           }
         />
-        <StatCard
+        <MetricCard
+          variant="payables"
           title="Engagements récurrents / ..."
           value="7 990 000 FCFA"
-          subtitle="10 charges suivies"
+          detail="10 charges suivies"
         />
       </div>
 
@@ -401,7 +391,7 @@ export function PayablesPage() {
                       </td>
 
                       <td className="px-4 py-3.5">
-                        <StatusBadge status={item.status} />
+                        <EngagementStatus status={item.status} />
                       </td>
                     </tr>
                   );

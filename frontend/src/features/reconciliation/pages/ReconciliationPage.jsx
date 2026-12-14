@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   AlertCircle,
 } from "lucide-react";
+import { formatFCFA } from "../../../utils/formatCurrency";
 
 const initialLines = [
   {
@@ -26,8 +27,7 @@ const initialLines = [
   },
 ];
 
-const formatMoney = (value) =>
-  `${Math.abs(Number(value) || 0).toLocaleString("fr-FR")} FCFA`;
+const formatMoney = (value) => formatFCFA(Math.abs(Number(value) || 0));
 
 export function ReconciliationPage() {
   const [account, setAccount] = useState(

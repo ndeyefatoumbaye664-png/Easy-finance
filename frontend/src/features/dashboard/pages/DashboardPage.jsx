@@ -26,6 +26,7 @@ import {
   Line,
 } from "recharts";
 import { Button } from "../../../components/ui/Button";
+import { formatFCFA } from "../../../utils/formatCurrency";
 
 /* =========================
    DONNÉES DE DÉMONSTRATION
@@ -151,9 +152,6 @@ const chartColors = [
 /* =========================
    FONCTIONS UTILITAIRES
 ========================= */
-
-const formatFCFA = (value) =>
-  `${Number(value).toLocaleString("fr-FR")} FCFA`;
 
 const formatMillions = (value) =>
   `${(value / 1000000).toFixed(0)},00 M`;

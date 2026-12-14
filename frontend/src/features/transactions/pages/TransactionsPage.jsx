@@ -5,6 +5,7 @@ import {
   X, ArrowDownLeft, ArrowUpRight
 } from "lucide-react";
 import { Button } from "../../../components/ui/Button";
+import { formatFCFA as money } from "../../../utils/formatCurrency";
 
 const initialTransactions = [
   { id: 1, date: "24/11/2026", reference: "EF-202611-0281", label: "Locations espaces coworking Daka...", detail: "Membres Bakeli Work", type: "Encaissement", category: "Autres encaissements", company: "Bakeli", business: "Bakeli Work · PRJ-BKL-11", account: "Bakeli School — Caisse D...", amount: 110000, direction: "Entrée", internal: false },
@@ -16,8 +17,6 @@ const initialTransactions = [
   { id: 7, date: "21/11/2026", reference: "EF-202611-0241", label: "Encaissement formation", detail: "Inscription formation", type: "Encaissement", category: "Formation", company: "Bakeli", business: "Bakeli School", account: "Wave Business", amount: 350000, direction: "Entrée", internal: false },
   { id: 8, date: "20/11/2026", reference: "EF-202611-0232", label: "Loyer bureaux", detail: "Loyer mensuel", type: "Décaissement", category: "Loyer", company: "Volkeno", business: "Volkeno", account: "Volkeno — Banque principale", amount: 650000, direction: "Sortie", internal: false },
 ];
-
-const money = (value) => `${new Intl.NumberFormat("fr-FR").format(value)} FCFA`;
 
 export function TransactionsPage() {
   const [transactions, setTransactions] = useState(initialTransactions);

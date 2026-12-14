@@ -1,6 +1,6 @@
 const variants = {
   primary: "rounded-lg bg-teal-600 font-semibold text-white hover:bg-teal-700",
-  secondary: "rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50",
+  secondary: "rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50",
   soft: "rounded-lg border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100",
   icon: "rounded-md text-slate-500 hover:bg-slate-100",
   iconOutline: "rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50",
@@ -15,6 +15,7 @@ const sizes = {
   xs: "h-8 px-3 text-xs",
   sm: "h-9 px-3 text-xs",
   md: "h-10 px-4 text-sm",
+  wide: "h-10 px-5 text-sm",
   toolbar: "h-10 px-3 text-xs",
   icon: "h-9 w-9 p-2",
   iconLg: "h-10 w-10 p-2",

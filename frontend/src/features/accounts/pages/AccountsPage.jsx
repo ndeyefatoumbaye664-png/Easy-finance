@@ -6,10 +6,8 @@ import {
   Archive, CheckCircle2, Clock, RefreshCw, X
 } from "lucide-react";
 import { Button } from "../../../components/ui/Button";
+import { formatFCFA as money } from "../../../utils/formatCurrency";
 import { initialAccounts } from "../data/accounts";
-
-const money = (value) =>
-  `${new Intl.NumberFormat("fr-FR").format(value)} FCFA`;
 
 export function AccountsPage() {
   const navigate = useNavigate();

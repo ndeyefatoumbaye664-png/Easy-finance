@@ -22,9 +22,8 @@ import {
   YAxis,
 } from "recharts";
 import { Button } from "../../../components/ui/Button";
+import { formatFCFA as money } from "../../../utils/formatCurrency";
 import { initialAccounts } from "../data/accounts";
-
-const money = (value) => `${new Intl.NumberFormat("fr-FR").format(value)} FCFA`;
 
 const monthlyBalance = [
   { month: "Juin", value: 2800000 },
