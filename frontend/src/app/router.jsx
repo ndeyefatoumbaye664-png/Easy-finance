@@ -3,6 +3,7 @@ import { DashboardLayout } from "../layouts/DashboardLayout";
 import { LoginPage } from "../features/auth/pages/LoginPage";
 import { DashboardPage } from "../features/dashboard/pages/DashboardPage";
 import { AccountsPage } from "../features/accounts/pages/AccountsPage";
+import { AccountDetailPage } from "../features/accounts/pages/AccountDetailPage";
 import { TransactionsPage } from "../features/transactions/pages/TransactionsPage";
 import { TransfersPage } from "../features/transfers/pages/TransfersPage";
 import { ReconciliationPage } from "../features/reconciliation/pages/ReconciliationPage";
@@ -14,7 +15,7 @@ import { ImportsPage } from "../features/imports/pages/ImportsPage";
 import { UsersPage } from "../features/administration/pages/UsersPage";
 import { SettingsPage } from "../features/settings/pages/SettingsPage";
 import { NotFoundPage } from "../features/misc/pages/NotFoundPage";
-
+import NotificationsPage from "../features/notifications/pages/NotificationsPage";
 export function AppRouter() {
   return (
     <Routes>
@@ -23,10 +24,12 @@ export function AppRouter() {
         <Route index element={<Navigate to="/dashboard" replace />} />
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/accounts" element={<AccountsPage />} />
+        <Route path="/accounts/:accountId" element={<AccountDetailPage />} />
         <Route path="/transactions" element={<TransactionsPage />} />
         <Route path="/transfers" element={<TransfersPage />} />
         <Route path="/reconciliation" element={<ReconciliationPage />} />
         <Route path="/receivables" element={<ReceivablesPage />} />
+        <Route path="/notifications" element={<NotificationsPage />} />
         <Route path="/payables" element={<PayablesPage />} />
         <Route path="/forecast" element={<ForecastPage />} />
         <Route path="/reports" element={<ReportsPage />} />
