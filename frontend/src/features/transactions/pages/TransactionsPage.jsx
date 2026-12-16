@@ -1,12 +1,13 @@
 
 import { useMemo, useState } from "react";
+import { Modal } from "../../../components/ui/Modal";
+import { MetricCard } from "../../../components/ui/MetricCard";
+import { PageHeader } from "../../../components/ui/PageHeader";
 import {
   Plus, Search, Filter, Download, Upload, FileSpreadsheet,
   X, ArrowDownLeft, ArrowUpRight, Paperclip, ShieldCheck,
   CheckCircle2, Clock, RotateCcw, Eye, Info, History
 } from "lucide-react";
-import { Button } from "../../../components/ui/Button";
-import { formatFCFA as money } from "../../../utils/formatCurrency";
 
 const initialTransactions = [
   {
@@ -31,14 +32,150 @@ const initialTransactions = [
     validatedAt: "24/11/2026 à 16:20",
     attachments: ["Recu_Wave_EasySuite_Pro.png"],
   },
-  { id: 2, date: "24/11/2026", reference: "EF-202611-0279", label: "Fournitures campus et maintenance", detail: "Fournisseurs locaux", type: "Décaissement", category: "Fournitures", company: "Bakeli", business: "Bakeli School", account: "Bakeli School — Caisse Dakar", amount: 75000, direction: "Sortie", internal: false, status: "Validée", author: "Ndeye Fatou Seck", validator: "Samba Thiam", createdAt: "24/11/2026 à 10:30", attachments: [] },
-  { id: 3, date: "24/11/2026", reference: "EF-202611-0265", label: "Règlement facture Teranga Telecom", detail: "Abonnement téléphonique", type: "Décaissement", category: "Télécommunications", company: "Volkeno", business: "Volkeno", account: "Volkeno — Banque principale", amount: 185000, direction: "Sortie", internal: false, status: "Validée", author: "Ndeye Fatou Seck", validator: "Samba Thiam", createdAt: "24/11/2026 à 11:00", attachments: [] },
-  { id: 4, date: "23/11/2026", reference: "EF-202611-0260", label: "Paiement prestation client", detail: "Facture client #2026-118", type: "Encaissement", category: "Ventes", company: "Volkeno", business: "Volkeno", account: "Volkeno — Banque principale", amount: 1885000, direction: "Entrée", internal: false, status: "Validée", author: "Ndeye Fatou Seck", validator: "Samba Thiam", createdAt: "23/11/2026 à 09:30", attachments: [] },
-  { id: 5, date: "23/11/2026", reference: "EF-202611-0258", label: "Transfert vers compte Wave", detail: "Mouvement de trésorerie", type: "Transfert interne", category: "Transfert", company: "Volkeno", business: "Volkeno", account: "Banque principale → Wave", amount: 500000, direction: "Transfert", internal: true, status: "Validée", author: "Ndeye Fatou Seck", validator: "Samba Thiam", createdAt: "23/11/2026 à 14:00", attachments: [] },
-  { id: 6, date: "22/11/2026", reference: "EF-202611-0249", label: "Paiement abonnement logiciel", detail: "Outils et licences", type: "Décaissement", category: "Logiciels", company: "Volkeno", business: "Volkeno", account: "Volkeno — Banque principale", amount: 125000, direction: "Sortie", internal: false, status: "En attente", author: "Ndeye Fatou Seck", validator: "Non assigné", createdAt: "22/11/2026 à 10:15", attachments: [] },
-  { id: 7, date: "21/11/2026", reference: "EF-202611-0241", label: "Encaissement formation", detail: "Inscription formation", type: "Encaissement", category: "Formation", company: "Bakeli", business: "Bakeli School", account: "Wave Business", amount: 350000, direction: "Entrée", internal: false, status: "Validée", author: "Ndeye Fatou Seck", validator: "Samba Thiam", createdAt: "21/11/2026 à 09:00", attachments: [] },
-  { id: 8, date: "20/11/2026", reference: "EF-202611-0232", label: "Loyer bureaux", detail: "Loyer mensuel", type: "Décaissement", category: "Loyer", company: "Volkeno", business: "Volkeno", account: "Volkeno — Banque principale", amount: 650000, direction: "Sortie", internal: false, status: "Validée", author: "Ndeye Fatou Seck", validator: "Samba Thiam", createdAt: "20/11/2026 à 08:30", attachments: [] },
+  {
+    id: 2,
+    date: "24/11/2026",
+    reference: "EF-202611-0279",
+    label: "Fournitures campus et maintenance",
+    detail: "Fournisseurs locaux",
+    type: "Décaissement",
+    category: "Fournitures",
+    company: "Bakeli",
+    business: "Bakeli School",
+    account: "Bakeli School — Caisse Dakar",
+    amount: 75000,
+    direction: "Sortie",
+    internal: false,
+    status: "Validée",
+    author: "Ndeye Fatou Seck",
+    validator: "Samba Thiam",
+    createdAt: "24/11/2026 à 10:30",
+    attachments: []
+  },
+  {
+    id: 3,
+    date: "24/11/2026",
+    reference: "EF-202611-0265",
+    label: "Règlement facture Teranga Telecom",
+    detail: "Abonnement téléphonique",
+    type: "Décaissement",
+    category: "Télécommunications",
+    company: "Volkeno",
+    business: "Volkeno",
+    account: "Volkeno — Banque principale",
+    amount: 185000,
+    direction: "Sortie",
+    internal: false,
+    status: "Validée",
+    author: "Ndeye Fatou Seck",
+    validator: "Samba Thiam",
+    createdAt: "24/11/2026 à 11:00",
+    attachments: []
+  },
+  {
+    id: 4,
+    date: "23/11/2026",
+    reference: "EF-202611-0260",
+    label: "Paiement prestation client",
+    detail: "Facture client #2026-118",
+    type: "Encaissement",
+    category: "Ventes",
+    company: "Volkeno",
+    business: "Volkeno",
+    account: "Volkeno — Banque principale",
+    amount: 1885000,
+    direction: "Entrée",
+    internal: false,
+    status: "Validée",
+    author: "Ndeye Fatou Seck",
+    validator: "Samba Thiam",
+    createdAt: "23/11/2026 à 09:30",
+    attachments: []
+  },
+  {
+    id: 5,
+    date: "23/11/2026",
+    reference: "EF-202611-0258",
+    label: "Transfert vers compte Wave",
+    detail: "Mouvement de trésorerie",
+    type: "Transfert interne",
+    category: "Transfert",
+    company: "Volkeno",
+    business: "Volkeno",
+    account: "Banque principale → Wave",
+    amount: 500000,
+    direction: "Transfert",
+    internal: true,
+    status: "Validée",
+    author: "Ndeye Fatou Seck",
+    validator: "Samba Thiam",
+    createdAt: "23/11/2026 à 14:00",
+    attachments: []
+  },
+  {
+    id: 6,
+    date: "22/11/2026",
+    reference: "EF-202611-0249",
+    label: "Paiement abonnement logiciel",
+    detail: "Outils et licences",
+    type: "Décaissement",
+    category: "Logiciels",
+    company: "Volkeno",
+    business: "Volkeno",
+    account: "Volkeno — Banque principale",
+    amount: 125000,
+    direction: "Sortie",
+    internal: false,
+    status: "En attente",
+    author: "Ndeye Fatou Seck",
+    validator: "Non assigné",
+    createdAt: "22/11/2026 à 10:15",
+    attachments: []
+  },
+  {
+    id: 7,
+    date: "21/11/2026",
+    reference: "EF-202611-0241",
+    label: "Encaissement formation",
+    detail: "Inscription formation",
+    type: "Encaissement",
+    category: "Formation",
+    company: "Bakeli",
+    business: "Bakeli School",
+    account: "Wave Business",
+    amount: 350000,
+    direction: "Entrée",
+    internal: false,
+    status: "Validée",
+    author: "Ndeye Fatou Seck",
+    validator: "Samba Thiam",
+    createdAt: "21/11/2026 à 09:00",
+    attachments: []
+  },
+  {
+    id: 8,
+    date: "20/11/2026",
+    reference: "EF-202611-0232",
+    label: "Loyer bureaux",
+    detail: "Loyer mensuel",
+    type: "Décaissement",
+    category: "Loyer",
+    company: "Volkeno",
+    business: "Volkeno",
+    account: "Volkeno — Banque principale",
+    amount: 650000,
+    direction: "Sortie",
+    internal: false,
+    status: "Validée",
+    author: "Ndeye Fatou Seck",
+    validator: "Samba Thiam",
+    createdAt: "20/11/2026 à 08:30",
+    attachments: []
+  },
 ];
+
+const money = (value) =>
+  `${new Intl.NumberFormat("fr-FR").format(Math.abs(value))} FCFA`;
 
 export function TransactionsPage() {
   const [transactions, setTransactions] = useState(initialTransactions);
@@ -235,43 +372,50 @@ export function TransactionsPage() {
 
   return (
     <div className="space-y-5 text-slate-800">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="text-[25px] font-bold tracking-tight text-slate-900">
-            Journal des transactions
-          </h1>
-          <p className="text-xs text-slate-500">
-            {filtered.length} opération(s) affichée(s) · Distinction stricte entre flux externes et transferts internes
-          </p>
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          <label className="flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium hover:bg-slate-50">
-            <Upload size={14} /> Importer
-            <input type="file" accept=".csv,text/csv" onChange={importCSV} className="hidden" />
-          </label>
-          <Button size="sm" onClick={exportCSV}>
-            <Download size={14} /> Exporter
-          </Button>
-          <Button variant="primary" size="sm" onClick={() => setShowForm(true)}>
-            <Plus size={16} /> Ajouter
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        compact
+        eyebrow=""
+        title="Journal des transactions"
+        description={`${filtered.length} opération(s) affichée(s) · Distinction stricte entre flux externes et transferts internes`}
+        action={
+          <div className="flex flex-wrap gap-2">
+            <label className={
+              "flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 " +
+              "text-xs font-medium hover:bg-slate-50"
+            }>
+              <Upload size={14} /> Importer
+              <input type="file" accept=".csv,text/csv" onChange={importCSV} className="hidden" />
+            </label>
+            <button onClick={exportCSV}
+              className="flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium hover:bg-slate-50">
+              <Download size={14} /> Exporter
+            </button>
+            <button onClick={() => setShowForm(true)}
+              className="flex h-9 items-center gap-2 rounded-lg bg-teal-600 px-4 text-xs font-semibold text-white hover:bg-teal-700">
+              <Plus size={16} /> Ajouter
+            </button>
+          </div>
+        }
+      />
 
       <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-        <div className="rounded-xl border border-slate-200 bg-white px-4 py-3">
-          <p className="text-[11px] text-slate-500">Entrées externes (filtrées)</p>
-          <p className="mt-1 font-mono text-xl font-semibold text-emerald-600">+{money(incoming)}</p>
-        </div>
-        <div className="rounded-xl border border-slate-200 bg-white px-4 py-3">
-          <p className="text-[11px] text-slate-500">Sorties externes (filtrées)</p>
-          <p className="mt-1 font-mono text-xl font-semibold text-slate-900">-{money(outgoing)}</p>
-        </div>
-        <div className="rounded-xl border border-slate-200 bg-white px-4 py-3">
-          <p className="text-[11px] text-slate-500">Transferts internes (neutralisés)</p>
-          <p className="mt-1 font-mono text-xl font-semibold text-slate-600">{money(internalTotal)}</p>
-        </div>
+        <MetricCard
+          variant="transactions"
+          title="Entrées externes (filtrées)"
+          value={`+${money(incoming)}`}
+          tone="positive"
+        />
+        <MetricCard
+          variant="transactions"
+          title="Sorties externes (filtrées)"
+          value={`-${money(outgoing)}`}
+        />
+        <MetricCard
+          variant="transactions"
+          title="Transferts internes (neutralisés)"
+          value={money(internalTotal)}
+          tone="muted"
+        />
       </div>
 
       <div className="rounded-xl border border-slate-200 bg-white p-4">
@@ -285,32 +429,46 @@ export function TransactionsPage() {
               className="w-full min-w-0 text-xs outline-none placeholder:text-slate-400"
             />
           </div>
-          <select value={sort} onChange={(e) => setSort(e.target.value)} className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-xs outline-none">
+          <select value={sort}
+            onChange={(e) => setSort(e.target.value)}
+            className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-xs outline-none">
             <option value="recent">Plus récentes</option>
             <option value="old">Plus anciennes</option>
           </select>
-          <Button variant="filter" size="md" active={showFilters} aria-pressed={showFilters} onClick={() => setShowFilters(!showFilters)}>
+          <button onClick={() => setShowFilters(!showFilters)}
+            className={`flex h-10 items-center justify-center gap-2 rounded-lg border px-4 text-xs font-medium ${
+              showFilters
+                ? "border-teal-200 bg-teal-50 text-teal-700"
+                : "border-slate-200 hover:bg-slate-50"
+            }`}
+          >
             <Filter size={15} /> Filtres
-          </Button>
+          </button>
         </div>
 
         {showFilters && (
           <div className="mt-3 grid grid-cols-1 gap-3 border-t border-slate-100 pt-3 sm:grid-cols-3">
             <label className="space-y-1 text-[11px] text-slate-500">
               Nature du flux
-              <select value={filters.direction} onChange={(e) => setFilters({ ...filters, direction: e.target.value })} className="h-9 w-full rounded-lg border border-slate-200 bg-white px-2 text-xs text-slate-800">
+              <select value={filters.direction}
+                onChange={(e) => setFilters({ ...filters, direction: e.target.value })}
+                className="h-9 w-full rounded-lg border border-slate-200 bg-white px-2 text-xs text-slate-800">
                 <option>Toutes</option><option>Entrée</option><option>Sortie</option><option>Transfert</option>
               </select>
             </label>
             <label className="space-y-1 text-[11px] text-slate-500">
               Entreprise
-              <select value={filters.company} onChange={(e) => setFilters({ ...filters, company: e.target.value })} className="h-9 w-full rounded-lg border border-slate-200 bg-white px-2 text-xs text-slate-800">
+              <select value={filters.company}
+                onChange={(e) => setFilters({ ...filters, company: e.target.value })}
+                className="h-9 w-full rounded-lg border border-slate-200 bg-white px-2 text-xs text-slate-800">
                 <option>Toutes</option><option>Volkeno</option><option>Bakeli</option>
               </select>
             </label>
             <label className="space-y-1 text-[11px] text-slate-500">
               Compte
-              <select value={filters.account} onChange={(e) => setFilters({ ...filters, account: e.target.value })} className="h-9 w-full rounded-lg border border-slate-200 bg-white px-2 text-xs text-slate-800">
+              <select value={filters.account}
+                onChange={(e) => setFilters({ ...filters, account: e.target.value })}
+                className="h-9 w-full rounded-lg border border-slate-200 bg-white px-2 text-xs text-slate-800">
                 <option>Tous</option>
                 {[...new Set(transactions.map((item) => item.account))].map((account) => (
                   <option key={account}>{account}</option>
@@ -374,7 +532,15 @@ export function TransactionsPage() {
                   <td className="p-3">
                     <p className="truncate text-slate-600">{item.account}</p>
                   </td>
-                  <td className={`whitespace-nowrap p-3 text-right font-mono font-semibold ${item.direction === "Entrée" ? "text-emerald-600" : item.direction === "Sortie" ? "text-slate-800" : "text-slate-500"}`}>
+                  <td
+                    className={`whitespace-nowrap p-3 text-right font-mono font-semibold ${
+                      item.direction === "Entrée"
+                        ? "text-emerald-600"
+                        : item.direction === "Sortie"
+                          ? "text-slate-800"
+                          : "text-slate-500"
+                    }`}
+                  >
                     {item.direction === "Entrée" ? "+" : item.direction === "Sortie" ? "-" : ""}
                     {money(item.amount)}
                   </td>
@@ -394,27 +560,57 @@ export function TransactionsPage() {
 
       {/* Formulaire d'ajout */}
       {showForm && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/40 p-4">
-          <div className="w-full max-w-lg rounded-xl bg-white p-5 shadow-xl">
-            <div className="mb-4 flex items-center justify-between">
-              <h2 className="font-semibold">Ajouter une transaction</h2>
-              <Button variant="icon" size="icon" aria-label="Fermer" onClick={() => setShowForm(false)}><X size={18} /></Button>
-            </div>
-            <form onSubmit={addTransaction} className="grid gap-3">
-              <input required placeholder="Libellé de l'opération" value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value })} className="h-10 rounded-lg border px-3 text-sm" />
-              <input placeholder="Client, fournisseur ou détail" value={form.detail} onChange={(e) => setForm({ ...form, detail: e.target.value })} className="h-10 rounded-lg border px-3 text-sm" />
-              <div className="grid grid-cols-2 gap-3">
-                <select value={form.direction} onChange={(e) => setForm({ ...form, direction: e.target.value })} className="h-10 rounded-lg border px-3 text-sm"><option>Entrée</option><option>Sortie</option></select>
-                <input required type="number" min="1" placeholder="Montant FCFA" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} className="h-10 rounded-lg border px-3 text-sm" />
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <select value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} className="h-10 rounded-lg border px-3 text-sm"><option>Volkeno</option><option>Bakeli</option></select>
-                <select value={form.account} onChange={(e) => setForm({ ...form, account: e.target.value })} className="h-10 rounded-lg border px-3 text-sm"><option>Volkeno — Banque principale</option><option>Wave Business</option><option>Bakeli School — Caisse Dakar</option></select>
-              </div>
-              <Button type="submit" variant="primary" className="mt-2 w-full">Enregistrer l'opération</Button>
-            </form>
+        <Modal
+          backdropClassName="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/40 p-4"
+          panelClassName="w-full max-w-lg rounded-xl bg-white p-5 shadow-xl"
+        >
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="font-semibold">Ajouter une transaction</h2>
+            <button onClick={() => setShowForm(false)} className="rounded-lg p-2 hover:bg-slate-100"><X size={18} /></button>
           </div>
-        </div>
+          <form onSubmit={addTransaction} className="grid gap-3">
+            <input required
+              placeholder="Libellé de l'opération"
+              value={form.label}
+              onChange={(e) => setForm({ ...form, label: e.target.value })}
+              className="h-10 rounded-lg border px-3 text-sm" />
+            <input placeholder="Client, fournisseur ou détail"
+              value={form.detail}
+              onChange={(e) => setForm({ ...form, detail: e.target.value })}
+              className="h-10 rounded-lg border px-3 text-sm" />
+            <div className="grid grid-cols-2 gap-3">
+              <select value={form.direction}
+                onChange={(e) => setForm({ ...form, direction: e.target.value })}
+                className="h-10 rounded-lg border px-3 text-sm"><option>Entrée</option><option>Sortie</option></select>
+              <input required
+                type="number"
+                min="1"
+                placeholder="Montant FCFA"
+                value={form.amount}
+                onChange={(e) => setForm({ ...form, amount: e.target.value })}
+                className="h-10 rounded-lg border px-3 text-sm" />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <select value={form.company}
+                onChange={(e) => setForm({ ...form, company: e.target.value })}
+                className="h-10 rounded-lg border px-3 text-sm"><option>Volkeno</option><option>Bakeli</option></select>
+              <select value={form.account}
+                onChange={(e) => setForm({ ...form, account: e.target.value })}
+                className="h-10 rounded-lg border px-3 text-sm"
+              >
+                <option>Volkeno — Banque principale</option>
+                <option>Wave Business</option>
+                <option>Bakeli School — Caisse Dakar</option>
+              </select>
+            </div>
+            <button
+              type="submit"
+              className="mt-2 h-10 rounded-lg bg-teal-600 text-sm font-semibold text-white hover:bg-teal-700"
+            >
+              Enregistrer l'opération
+            </button>
+          </form>
+        </Modal>
       )}
 
       {/* Panneau latéral de détails */}
@@ -473,7 +669,9 @@ export function TransactionsPage() {
               <div className="flex items-start gap-3 rounded-lg border border-teal-100 bg-teal-50/60 p-3">
                 <ShieldCheck size={18} className="mt-0.5 shrink-0 text-teal-600" />
                 <p className="text-xs leading-relaxed text-slate-600">
-                  Cette opération est enregistrée dans Easy Finance. Toute correction doit être effectuée par une écriture de contrepassation liée afin de conserver la traçabilité.
+                  {"Cette opération est enregistrée dans Easy Finance. Toute " +
+                    "correction doit être effectuée par une écriture de " +
+                    "contrepassation liée afin de conserver la traçabilité."}
                 </p>
               </div>
 
@@ -573,7 +771,11 @@ export function TransactionsPage() {
               <button
                 onClick={reverseTransaction}
                 disabled={selectedTransaction.status === "Contrepassée"}
-                className="flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-slate-200 text-sm font-medium text-slate-800 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+                className={
+                  "flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-slate-200 text-sm " +
+                  "font-medium text-slate-800 transition hover:bg-slate-50 disabled:cursor-not-allowed " +
+                  "disabled:opacity-50"
+                }
               >
                 <RotateCcw size={16} />
                 {selectedTransaction.status === "Contrepassée"

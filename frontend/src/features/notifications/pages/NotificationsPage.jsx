@@ -117,7 +117,10 @@ export default function NotificationsPage() {
 
         <button
           onClick={markAllAsRead}
-          className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          className={
+            "inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 " +
+            "py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          }
         >
           <Check size={16} />
           Tout marquer comme lu

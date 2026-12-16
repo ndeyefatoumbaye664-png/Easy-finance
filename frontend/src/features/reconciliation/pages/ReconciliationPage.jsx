@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   AlertCircle,
 } from "lucide-react";
+import { PageHeader } from "../../../components/ui/PageHeader";
 import { formatFCFA } from "../../../utils/formatCurrency";
 
 const initialLines = [
@@ -60,22 +61,18 @@ export function ReconciliationPage() {
     <div className="min-h-full bg-[#f8fafc] px-5 py-7 text-slate-800 sm:px-7 lg:px-8">
 
       {/* EN-TÊTE */}
-      <div className="mb-6 flex flex-col justify-between gap-4 xl:flex-row xl:items-start">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            Rapprochement des comptes
-          </h1>
-
-          <p className="mt-1 text-sm text-slate-500">
-            Comparez le solde calculé Easy Finance au solde réel de votre
-            relevé bancaire ou Mobile Money
-          </p>
-        </div>
-
-        <div className="flex flex-wrap gap-2">
+      <PageHeader
+        eyebrow=""
+        title="Rapprochement des comptes"
+        description="Comparez le solde calculé Easy Finance au solde réel de votre relevé bancaire ou Mobile Money"
+        action={
+          <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50"
+            className={
+              "inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm " +
+              "font-medium text-slate-700 shadow-sm transition hover:bg-slate-50"
+            }
           >
             <Upload size={16} />
             Importer relevé XLSX/CSV
@@ -83,13 +80,17 @@ export function ReconciliationPage() {
 
           <button
             type="button"
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50"
+            className={
+              "inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm " +
+              "font-medium text-slate-700 shadow-sm transition hover:bg-slate-50"
+            }
           >
             <Plus size={16} />
             Ajouter opération manquante
           </button>
-        </div>
-      </div>
+          </div>
+        }
+      />
 
       {/* FORMULAIRE DE RAPPROCHEMENT */}
       <section className="mb-5 grid grid-cols-1 gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm md:grid-cols-2 xl:grid-cols-3">
@@ -105,7 +106,10 @@ export function ReconciliationPage() {
               setAccount(e.target.value);
               setConfirmed(false);
             }}
-            className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
+            className={
+              "h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 " +
+              "outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
+            }
           >
             <option>Volkeno — Orange Money Marchand</option>
             <option>Volkeno — Banque principale SGBS</option>
@@ -128,7 +132,10 @@ export function ReconciliationPage() {
               setStatementBalance(e.target.value);
               setConfirmed(false);
             }}
-            className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
+            className={
+              "h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 " +
+              "outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
+            }
           />
         </div>
 
@@ -144,7 +151,10 @@ export function ReconciliationPage() {
               setDate(e.target.value);
               setConfirmed(false);
             }}
-            className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
+            className={
+              "h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 " +
+              "outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
+            }
           />
         </div>
       </section>
@@ -263,7 +273,10 @@ export function ReconciliationPage() {
                       [line.id]: e.target.value,
                     }))
                   }
-                  className="h-9 min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700 outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
+                  className={
+                    "h-9 min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700 " +
+                    "outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
+                  }
                 >
                   <option value="">
                     Associer à une transaction Easy Finance...
@@ -309,7 +322,10 @@ export function ReconciliationPage() {
                   setJustification(e.target.value);
                   setConfirmed(false);
                 }}
-                className="w-full resize-y rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
+                className={
+                  "w-full resize-y rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 " +
+                  "outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
+                }
               />
             </div>
 
@@ -321,7 +337,10 @@ export function ReconciliationPage() {
             <button
               type="button"
               onClick={handleConfirm}
-              className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-[#079989] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#078578] active:scale-[0.99]"
+              className={
+                "mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-[#079989] px-4 py-3 text-sm " +
+                "font-semibold text-white transition hover:bg-[#078578] active:scale-[0.99]"
+              }
             >
               <CheckCircle2 size={17} />
               Confirmer le rapprochement du compte

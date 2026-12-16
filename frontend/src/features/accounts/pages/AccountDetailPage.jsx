@@ -22,6 +22,8 @@ import {
   YAxis,
 } from "recharts";
 import { Button } from "../../../components/ui/Button";
+import { MetricCard } from "../../../components/ui/MetricCard";
+import { PageHeader } from "../../../components/ui/PageHeader";
 import { formatFCFA as money } from "../../../utils/formatCurrency";
 import { initialAccounts } from "../data/accounts";
 
@@ -51,18 +53,6 @@ const today = () => {
   const localDate = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
   return localDate.toISOString().slice(0, 10);
 };
-
-function SummaryCard({ label, value, note, positive = false }) {
-  return (
-    <article className="min-w-0 rounded-xl border border-slate-200 bg-white p-4">
-      <p className="text-[11px] text-slate-500">{label}</p>
-      <p className={`mt-2 font-mono text-lg font-semibold leading-7 ${positive ? "text-emerald-600" : "text-slate-900"}`}>
-        {value}
-      </p>
-      {note && <p className="mt-1 text-[11px] text-slate-500">{note}</p>}
-    </article>
-  );
-}
 
 export function AccountDetailPage() {
   const { accountId } = useParams();
@@ -141,8 +131,8 @@ export function AccountDetailPage() {
 
   return (
     <div className="space-y-5 text-slate-800">
-      <div className="flex flex-col justify-between gap-4 xl:flex-row xl:items-start">
-        <div className="min-w-0">
+      <div className="space-y-2">
+        <div>
           <Button
             variant="text"
             size="auto"
@@ -151,53 +141,90 @@ export function AccountDetailPage() {
           >
             <ArrowLeft size={14} /> Retour aux comptes financiers
           </Button>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            {account.company} — {account.name}
-          </h1>
-          <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
-            <span>{account.bank}</span>
-            <span aria-hidden="true">·</span>
-            <span>{account.type}</span>
-            <span className="font-mono">{account.reference}</span>
-            <span aria-hidden="true">·</span>
-            <span>Entité : {account.company}</span>
-          </p>
         </div>
-
-        <div className="flex flex-wrap gap-2 xl:max-w-[520px] xl:justify-end">
-          <Button variant="primary" size="sm" onClick={() => openOperationModal("Entrée")}>
-            <ArrowDownLeft size={14} /> Ajouter entrée
-          </Button>
-          <Button size="sm" onClick={() => openOperationModal("Sortie")}>
-            <ArrowUpRight size={14} /> Ajouter sortie
-          </Button>
-          <Button size="sm" onClick={() => openOperationModal("Transfert")}>
-            <Repeat2 size={14} /> Transfert
-          </Button>
-          <Button size="sm" onClick={() => navigate("/imports")}>
-            <Upload size={14} /> Importer relevé
-          </Button>
-          <Button size="sm" onClick={() => navigate("/reconciliation")}>
-            <RefreshCw size={14} /> Rapprocher
-          </Button>
-          <Button size="sm" onClick={() => window.print()}>
-            <Download size={14} /> Exporter
-          </Button>
-        </div>
+        <PageHeader
+          compact
+          eyebrow=""
+          title={`${account.company} — ${account.name}`}
+          description={
+            <>
+              <span>{account.bank}</span>
+              <span aria-hidden="true">·</span>
+              <span>{account.type}</span>
+              <span className="font-mono">{account.reference}</span>
+              <span aria-hidden="true">·</span>
+              <span>Entité : {account.company}</span>
+            </>
+          }
+          action={
+            <div className="flex flex-wrap gap-2 xl:max-w-[520px] xl:justify-end">
+              <Button variant="primary" size="sm" onClick={() => openOperationModal("Entrée")}>
+                <ArrowDownLeft size={14} /> Ajouter entrée
+              </Button>
+              <Button size="sm" onClick={() => openOperationModal("Sortie")}>
+                <ArrowUpRight size={14} /> Ajouter sortie
+              </Button>
+              <Button size="sm" onClick={() => openOperationModal("Transfert")}>
+                <Repeat2 size={14} /> Transfert
+              </Button>
+              <Button size="sm" onClick={() => navigate("/imports")}>
+                <Upload size={14} /> Importer relevé
+              </Button>
+              <Button size="sm" onClick={() => navigate("/reconciliation")}>
+                <RefreshCw size={14} /> Rapprocher
+              </Button>
+              <Button size="sm" onClick={() => window.print()}>
+                <Download size={14} /> Exporter
+              </Button>
+            </div>
+          }
+        />
       </div>
 
       <section aria-label="Résumé du compte" className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
-        <SummaryCard label="Solde actuel calculé" value={money(account.balance)} />
-        <SummaryCard label="Solde d’ouverture" value={money(openingBalance)} note="Au 31/05/2026" />
-        <SummaryCard label="Dernier solde vérifié" value={lastVerified} note={account.verified === "Non vérifié" ? account.verified : `Le ${account.verified}`} />
-        <SummaryCard
-          label="Écart constaté"
-          value={account.status === "Rapproché" ? "0 FCFA" : "À vérifier"}
-          note={account.status === "Rapproché" ? "Conforme au relevé" : "Rapprochement nécessaire"}
-          positive={account.status === "Rapproché"}
+        <MetricCard
+          variant="account"
+          title="Solde actuel calculé"
+          value={money(account.balance)}
         />
-        <SummaryCard label="Total des entrées" value={money(incoming)} positive />
-        <SummaryCard label="Total des sorties" value={money(outgoing)} />
+        <MetricCard
+          variant="account"
+          title="Solde d’ouverture"
+          value={money(openingBalance)}
+          detail="Au 31/05/2026"
+        />
+        <MetricCard
+          variant="account"
+          title="Dernier solde vérifié"
+          value={lastVerified}
+          detail={
+            account.verified === "Non vérifié"
+              ? account.verified
+              : `Le ${account.verified}`
+          }
+        />
+        <MetricCard
+          variant="account"
+          title="Écart constaté"
+          value={account.status === "Rapproché" ? "0 FCFA" : "À vérifier"}
+          detail={
+            account.status === "Rapproché"
+              ? "Conforme au relevé"
+              : "Rapprochement nécessaire"
+          }
+          tone={account.status === "Rapproché" ? "positive" : "default"}
+        />
+        <MetricCard
+          variant="account"
+          title="Total des entrées"
+          value={money(incoming)}
+          tone="positive"
+        />
+        <MetricCard
+          variant="account"
+          title="Total des sorties"
+          value={money(outgoing)}
+        />
       </section>
 
       <section aria-labelledby="balance-chart-title" className="rounded-xl border border-slate-200 bg-white p-4">
@@ -371,7 +398,10 @@ export function AccountDetailPage() {
                     placeholder="Ex : 250000"
                     value={operationForm.amount}
                     onChange={(event) => setOperationForm({ ...operationForm, amount: event.target.value })}
-                    className="h-10 w-full rounded-lg border border-slate-200 px-3 text-sm outline-none placeholder:text-slate-400 focus:border-teal-500"
+                    className={
+                      "h-10 w-full rounded-lg border border-slate-200 px-3 text-sm outline-none " +
+                      "placeholder:text-slate-400 focus:border-teal-500"
+                    }
                   />
                 </label>
                 <label className="space-y-1.5 text-xs font-medium text-slate-800">
@@ -458,7 +488,10 @@ export function AccountDetailPage() {
                     value={operationForm.payer}
                     onChange={(event) => setOperationForm({ ...operationForm, payer: event.target.value })}
                     placeholder="Ex : Teranga Telecom SA"
-                    className="h-10 w-full rounded-lg border border-slate-200 px-3 text-sm outline-none placeholder:text-slate-400 focus:border-teal-500"
+                    className={
+                      "h-10 w-full rounded-lg border border-slate-200 px-3 text-sm outline-none " +
+                      "placeholder:text-slate-400 focus:border-teal-500"
+                    }
                   />
                 </label>
                 <label className="space-y-1.5 text-xs font-medium text-slate-800 sm:col-span-2">

@@ -13,7 +13,10 @@ export function Topbar() {
   const navigate = useNavigate();
 
   return (
-    <header className="fixed left-[244px] right-0 top-0 z-40 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 md:px-6">
+    <header className={
+      "fixed left-[244px] right-0 top-0 z-40 flex h-16 items-center justify-between border-b " +
+      "border-slate-200 bg-white px-4 md:px-6"
+    }>
 
       {/* Sélection de l'entreprise et du groupe */}
       <div className="flex min-w-0 flex-1 items-center gap-2">
@@ -27,7 +30,10 @@ export function Topbar() {
         <div className="hidden min-w-0 max-w-60 lg:block">
           <select
             aria-label="Sélectionner le groupe"
-            className="w-full cursor-pointer rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 outline-none focus:border-teal-500"
+            className={
+              "w-full cursor-pointer rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium " +
+              "text-slate-700 outline-none focus:border-teal-500"
+            }
             defaultValue="group"
           >
             <option value="group">Vue Groupe — Tout Volkeno Group</option>
@@ -38,7 +44,10 @@ export function Topbar() {
         <div className="hidden sm:block">
           <select
             aria-label="Sélectionner le mois"
-            className="cursor-pointer rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700 outline-none focus:border-teal-500"
+            className={
+              "cursor-pointer rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700 " +
+              "outline-none focus:border-teal-500"
+            }
             defaultValue="november"
           >
             <option value="november">Novembre 2026</option>
@@ -66,7 +75,10 @@ export function Topbar() {
         >
           <Bell size={19} />
 
-          <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white">
+          <span className={
+            "absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 " +
+            "px-1 text-[10px] font-bold text-white"
+          }>
             5
           </span>
         </Button>

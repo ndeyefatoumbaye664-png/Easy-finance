@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { PageHeader } from "../../../components/ui/PageHeader";
 import {
   Building2,
   Layers3,
@@ -138,15 +139,12 @@ export function SettingsPage() {
   return (
     <div className="space-y-6">
       {/* Titre */}
-      <header>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-          Paramètres & Gouvernance
-        </h1>
-        <p className="mt-1 text-sm text-slate-500">
-          Structure multi-entités, référentiel analytique, permissions RBAC
-          et journal d’audit immuable
-        </p>
-      </header>
+      <PageHeader
+        compact
+        eyebrow=""
+        title="Paramètres & Gouvernance"
+        description="Structure multi-entités, référentiel analytique, permissions RBAC et journal d’audit immuable"
+      />
 
       {/* Onglets */}
       <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white p-2">

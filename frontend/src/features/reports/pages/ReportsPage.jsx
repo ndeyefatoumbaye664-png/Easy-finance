@@ -20,6 +20,7 @@ import {
   ResponsiveContainer,
   Tooltip,
 } from "recharts";
+import { PageHeader } from "../../../components/ui/PageHeader";
 
 const indicators = [
   {
@@ -114,46 +115,48 @@ export function ReportsPage() {
   return (
     <div className="space-y-5 pb-8">
       {/* EN-TÊTE */}
-      <div className="flex flex-col justify-between gap-4 xl:flex-row xl:items-start">
-        <div>
-          <h1 className="text-[25px] font-bold tracking-tight text-slate-900">
-            Rapports financiers
-          </h1>
-          <p className="mt-1 text-xs text-slate-500">
-            Pilotage opérationnel de trésorerie · Export Excel et mise en page
-            PDF pour les associés
-          </p>
-        </div>
+      <PageHeader
+        compact
+        eyebrow=""
+        title="Rapports financiers"
+        description="Pilotage opérationnel de trésorerie · Export Excel et mise en page PDF pour les associés"
+        action={
+          <div className="flex flex-wrap items-center gap-2">
+            <select
+              className={
+                "h-10 min-w-[260px] rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700 " +
+                "outline-none focus:border-teal-500"
+              }
+              defaultValue="mensuel"
+            >
+              <option value="mensuel">
+                Rapport mensuel Associés (Synthèse Groupe)
+              </option>
+              <option value="tresorerie">Rapport de trésorerie</option>
+              <option value="entreprise">Rapport par entreprise</option>
+            </select>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <select
-            className="h-10 min-w-[260px] rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-700 outline-none focus:border-teal-500"
-            defaultValue="mensuel"
-          >
-            <option value="mensuel">
-              Rapport mensuel Associés (Synthèse Groupe)
-            </option>
-            <option value="tresorerie">Rapport de trésorerie</option>
-            <option value="entreprise">Rapport par entreprise</option>
-          </select>
+            <button
+              onClick={exportExcel}
+              className={
+                "flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-xs " +
+                "font-medium text-slate-700 hover:bg-slate-50"
+              }
+            >
+              <FileSpreadsheet size={16} />
+              Export Excel
+            </button>
 
-          <button
-            onClick={exportExcel}
-            className="flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50"
-          >
-            <FileSpreadsheet size={16} />
-            Export Excel
-          </button>
-
-          <button
-            onClick={() => window.print()}
-            className="flex h-10 items-center gap-2 rounded-lg bg-teal-600 px-4 text-xs font-semibold text-white hover:bg-teal-700"
-          >
-            <Printer size={16} />
-            Export PDF
-          </button>
-        </div>
-      </div>
+            <button
+              onClick={() => window.print()}
+              className="flex h-10 items-center gap-2 rounded-lg bg-teal-600 px-4 text-xs font-semibold text-white hover:bg-teal-700"
+            >
+              <Printer size={16} />
+              Export PDF
+            </button>
+          </div>
+        }
+      />
 
       {/* AVERTISSEMENT */}
       <div className="flex items-start gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3">

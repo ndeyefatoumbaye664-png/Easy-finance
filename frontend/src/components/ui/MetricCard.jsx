@@ -17,6 +17,18 @@ const variants = {
     value: "mt-2 font-mono text-[21px] font-semibold tracking-tight",
     detail: "mt-1 text-[10px] text-slate-500",
   },
+  account: {
+    card: "min-w-0 rounded-xl border border-slate-200 bg-white p-4",
+    title: "text-[11px] text-slate-500",
+    value: "mt-2 font-mono text-lg font-semibold leading-7",
+    detail: "mt-1 text-[11px] text-slate-500",
+  },
+  transactions: {
+    card: "min-w-0 rounded-xl border border-slate-200 bg-white px-4 py-3",
+    title: "text-[11px] text-slate-500",
+    value: "mt-1 font-mono text-xl font-semibold",
+    detail: "mt-1 text-[10px] text-slate-500",
+  },
 };
 
 const toneClasses = {
@@ -24,6 +36,7 @@ const toneClasses = {
   danger: "text-red-600",
   warning: "text-amber-600",
   positive: "text-emerald-600",
+  muted: "text-slate-600",
 };
 
 export function MetricCard({

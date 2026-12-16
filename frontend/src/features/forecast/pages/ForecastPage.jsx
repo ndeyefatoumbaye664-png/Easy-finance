@@ -20,6 +20,7 @@ import {
 } from "recharts";
 import { Button } from "../../../components/ui/Button";
 import { MetricCard } from "../../../components/ui/MetricCard";
+import { PageHeader } from "../../../components/ui/PageHeader";
 import { formatFCFA as formatMoney } from "../../../utils/formatCurrency";
 
 const chartData = [
@@ -111,46 +112,39 @@ export function ForecastPage() {
     <div className="space-y-5 text-slate-800">
 
       {/* EN-TÊTE */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-[25px] font-bold tracking-tight text-slate-900">
-            Pilotage et prévisions de trésorerie
-          </h1>
+      <PageHeader
+        compact
+        eyebrow=""
+        title="Pilotage et prévisions de trésorerie"
+        description="Distinction entre encaissements certains, encaissements incertains et décaissements engagés"
+        action={
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="flex rounded-lg bg-slate-100 p-1">
+              {[7, 30, 60, 90].map((days) => (
+                <Button
+                  key={days}
+                  variant="segment"
+                  size="auto"
+                  active={horizon === days}
+                  aria-pressed={horizon === days}
+                  onClick={() => setHorizon(days)}
+                >
+                  {days} jours
+                </Button>
+              ))}
+            </div>
 
-          <p className="text-xs text-slate-500">
-            Distinction entre encaissements certains, encaissements incertains
-            et décaissements engagés
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-
-          {/* HORIZONS */}
-          <div className="flex rounded-lg bg-slate-100 p-1">
-            {[7, 30, 60, 90].map((days) => (
-              <Button
-                key={days}
-                variant="segment"
-                size="auto"
-                active={horizon === days}
-                aria-pressed={horizon === days}
-                onClick={() => setHorizon(days)}
-              >
-                {days} jours
-              </Button>
-            ))}
+            <Button
+              onClick={() => setShowCalendar(!showCalendar)}
+              size="sm"
+              aria-pressed={showCalendar}
+            >
+              <CalendarDays size={15} />
+              Calendrier financier
+            </Button>
           </div>
-
-          <Button
-            onClick={() => setShowCalendar(!showCalendar)}
-            size="sm"
-            aria-pressed={showCalendar}
-          >
-            <CalendarDays size={15} />
-            Calendrier financier
-          </Button>
-        </div>
-      </div>
+        }
+      />
 
       {/* CALENDRIER FINANCIER */}
       {showCalendar && (
@@ -189,7 +183,10 @@ export function ForecastPage() {
           <select
             value={selectedAccount}
             onChange={(e) => setSelectedAccount(e.target.value)}
-            className="h-10 w-full appearance-none rounded-lg border border-slate-200 bg-white px-4 pr-9 text-xs text-slate-800 outline-none focus:border-teal-500"
+            className={
+              "h-10 w-full appearance-none rounded-lg border border-slate-200 bg-white px-4 pr-9 text-xs " +
+              "text-slate-800 outline-none focus:border-teal-500"
+            }
           >
             {accounts.map((account) => (
               <option key={account.value} value={account.value}>

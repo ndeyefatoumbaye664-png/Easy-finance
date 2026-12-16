@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from "react";
+import { PageHeader } from "../../components/ui/PageHeader";
 import {
   Upload,
   Search,
@@ -110,35 +111,33 @@ export function JustificationsPage() {
   return (
     <div className="space-y-5">
       {/* En-tête */}
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            Justificatifs
-          </h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Bibliothèque centralisée des factures, reçus Wave/OM et relevés
-            bancaires
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => fileInputRef.current?.click()}
-          className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-teal-600 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700"
-        >
-          <Upload size={16} />
-          Ajouter un justificatif
-        </button>
-
-        <input
-          ref={fileInputRef}
-          type="file"
-          multiple
-          accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.xls,.xlsx"
-          className="hidden"
-          onChange={handleUpload}
-        />
-      </div>
+      <PageHeader
+        compact
+        eyebrow=""
+        title="Justificatifs"
+        description="Bibliothèque centralisée des factures, reçus Wave/OM et relevés bancaires"
+        action={
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            className={
+              "inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-teal-600 px-4 text-sm " +
+              "font-semibold text-white shadow-sm transition hover:bg-teal-700"
+            }
+          >
+            <Upload size={16} />
+            Ajouter un justificatif
+          </button>
+        }
+      />
+      <input
+        ref={fileInputRef}
+        type="file"
+        multiple
+        accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.xls,.xlsx"
+        className="hidden"
+        onChange={handleUpload}
+      />
 
       {/* Onglets et affichage */}
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -211,7 +210,10 @@ export function JustificationsPage() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Rechercher un document..."
-              className="h-10 w-full rounded-lg border border-slate-200 bg-white pl-10 pr-3 text-sm text-slate-700 outline-none placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+              className={
+                "h-10 w-full rounded-lg border border-slate-200 bg-white pl-10 pr-3 text-sm text-slate-700 " +
+                "outline-none placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+              }
             />
           </div>
 
@@ -281,7 +283,10 @@ export function JustificationsPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedDocument(document)}
-                    className="inline-flex h-9 items-center gap-2 rounded-lg border border-slate-200 px-3 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
+                    className={
+                      "inline-flex h-9 items-center gap-2 rounded-lg border border-slate-200 px-3 text-xs font-medium " +
+                      "text-slate-700 transition hover:bg-slate-50"
+                    }
                   >
                     <Eye size={15} />
                     Aperçu

@@ -65,7 +65,10 @@ export function ImportStepContent({
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            className="flex min-h-48 w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 p-6 text-center transition hover:border-teal-500 hover:bg-teal-50/40"
+            className={
+              "flex min-h-48 w-full flex-col items-center justify-center rounded-xl border-2 border-dashed " +
+              "border-slate-300 bg-slate-50 p-6 text-center transition hover:border-teal-500 hover:bg-teal-50/40"
+            }
           >
             <Upload size={30} className="mb-3 text-teal-600" />
             <span className="text-sm font-semibold text-slate-800">
