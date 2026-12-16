@@ -59,17 +59,19 @@ Vous pouvez aussi ajouter l'en-tête suivant :
 Authorization: Bearer VOTRE_JETON
 ```
 
-## Important : problème possible avec les requêtes JSON
+## Important : ordre des middlewares
 
-Dans le code actuel, les routes API sont chargées avant le lecteur JSON. **La connexion et les requêtes POST/PATCH peuvent donc échouer même si le JSON est correct.** Le renouvellement de session peut également ne pas lire son cookie.
+La route de connexion `/api/v1/auth/login` est chargée après les lecteurs JSON et cookie : elle peut donc lire le corps JSON. Si elle renvoie `401`, vérifiez les identifiants et le statut du compte.
 
-Cette documentation ne corrige pas le code. Si `POST /login` échoue avec une erreur serveur, c'est un problème à vérifier dans l'application, pas nécessairement dans votre requête. Les requêtes GET et la route de santé sont de bons premiers tests.
+Les autres routeurs (comptes, transactions, organisations, etc.) sont chargés avant le lecteur JSON. Après vous être authentifié, leurs requêtes POST/PATCH peuvent donc échouer à lire leur corps JSON. Ce problème est distinct de `Authentification requise` : cette réponse signifie d'abord que le jeton Bearer manque ou n'est pas valide.
 
 ## 4. Créer les données de test
 
 Utilisez une base de données de test : certaines requêtes ajoutent des données ou modifient des soldes.
 
 ### Créer une organisation
+
+Cette route nécessite un jeton Bearer d'un administrateur. Dans Postman, configurez **Authorization > Bearer Token** avec le jeton obtenu à l'étape 3.
 
 Requête : **POST** `http://localhost:5000/api/v1/organizations`
 
