@@ -1,3 +1,4 @@
+
 export const ROLES = {
   ADMIN: "admin",
   MANAGER: "manager",
@@ -5,52 +6,136 @@ export const ROLES = {
   USER: "user",
 };
 
-export const PERMISSIONS = {
-  USERS_READ: "users:read",
-  USERS_CREATE: "users:create",
-  USERS_UPDATE: "users:update",
-  USERS_DELETE: "users:delete",
-  USERS_MANAGE: "users:manage",
+export const PERMISSIONS = [
+  // Utilisateurs
+  "users:read",
+  "users:update",
+  "users:manage",
 
-  ACCOUNTS_READ: "accounts:read",
-  ACCOUNTS_CREATE: "accounts:create",
-  ACCOUNTS_UPDATE: "accounts:update",
-  ACCOUNTS_DELETE: "accounts:delete",
+  // Comptes
+  "accounts:read",
+  "accounts:create",
+  "accounts:update",
+  "accounts:delete",
 
-  TRANSACTIONS_READ: "transactions:read",
-  TRANSACTIONS_CREATE: "transactions:create",
-  TRANSACTIONS_VALIDATE: "transactions:validate",
+  // Transactions
+  "transactions:read",
+  "transactions:create",
+  "transactions:update",
+  "transactions:delete",
+  "transactions:validate",
+  "transactions:reject",
 
-  REPORTS_READ: "reports:read",
-  RECONCILIATION_READ: "reconciliation:read",
-  
-};
+  // Transferts
+  "transfers:read",
+  "transfers:create",
+  "transfers:update",
+  "transfers:delete",
+  "transfers:validate",
+  "transfers:reject",
 
+  // Créances clients
+  "receivables:read",
+  "receivables:create",
+  "receivables:update",
+  "receivables:delete",
+  "receivables:payment",
+
+  // Dettes fournisseurs
+  "payables:read",
+  "payables:create",
+  "payables:update",
+  "payables:delete",
+  "payables:payment",
+
+  // Rapports
+  "reports:read",
+  "reports:create",
+  "reports:export",
+
+  // Rapprochement
+  "reconciliation:read",
+  "reconciliation:create",
+  "reconciliation:update",
+  "reconciliation:validate",
+];
 export const ROLE_PERMISSIONS = {
   admin: ["*"],
 
   manager: [
     "users:read",
+
     "accounts:read",
     "accounts:create",
     "accounts:update",
+
     "transactions:read",
     "transactions:create",
+    "transactions:update",
     "transactions:validate",
+    "transactions:reject",
+
+    "transfers:read",
+    "transfers:create",
+    "transfers:update",
+    "transfers:validate",
+    "transfers:reject",
+
+    "receivables:read",
+    "receivables:create",
+    "receivables:update",
+    "receivables:payment",
+
+    "payables:read",
+    "payables:create",
+    "payables:update",
+    "payables:payment",
+
     "reports:read",
+    "reports:create",
+    "reports:export",
+
     "reconciliation:read",
+    "reconciliation:create",
+    "reconciliation:update",
+    "reconciliation:validate",
   ],
 
   accountant: [
     "accounts:read",
+    "accounts:create",
+    "accounts:update",
+
     "transactions:read",
     "transactions:create",
+    "transactions:update",
+
+    "transfers:read",
+    "transfers:create",
+    "transfers:update",
+
+    "receivables:read",
+    "receivables:create",
+    "receivables:payment",
+
+    "payables:read",
+    "payables:create",
+    "payables:payment",
+
     "reports:read",
+    "reports:create",
+    "reports:export",
+
     "reconciliation:read",
+    "reconciliation:create",
+    "reconciliation:update",
   ],
 
   user: [
     "accounts:read",
     "transactions:read",
+    "transfers:read",
+    "receivables:read",
+    "payables:read",
   ],
 };

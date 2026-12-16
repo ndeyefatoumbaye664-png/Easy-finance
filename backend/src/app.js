@@ -5,6 +5,8 @@ import cookieParser from "cookie-parser";
 import usersRoutes from "./modules/users/users.routes.js";
 import authRoutes from "./modules/auth/auth.routes.js";
 import transfersRoutes from "./modules/transfers/transfers.routes.js";
+import receivablesRoutes from "./modules/receivables/receivables.routes.js";
+import payablesRoutes from "./modules/payables/payables.routes.js";
 import structureRoutes from "./modules/organizations/structure.routes.js";
 import accountsRoutes from "./modules/accounts/accounts.routes.js";
 const app = express();
@@ -16,6 +18,8 @@ app.use(
   })
 );
 app.use("/api/v1/users", usersRoutes);
+app.use("/api/v1/receivables", receivablesRoutes);
+app.use("/api/v1/payables", payablesRoutes);
 app.use("/api/v1/transfers", transfersRoutes);
 app.use("/api/v1/transactions", transactionsRoutes);
 app.use("/api/v1/accounts", accountsRoutes);
