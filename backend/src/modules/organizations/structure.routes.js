@@ -4,14 +4,13 @@ import * as controller from "./structure.controller.js";
 
 const router = Router();
 
-// Pour cette première version, seul l'administrateur gère les structures.
-router.use(protect, authorize("admin"));
+const adminOnly = [protect, authorize("admin")];
 
 const registerRoutes = (path, type) => {
-  router.post(`/${path}`, controller.create(type));
-  router.get(`/${path}`, controller.getAll(type));
-  router.get(`/${path}/:id`, controller.getOne(type));
-  router.patch(`/${path}/:id`, controller.update(type));
+  router.post(`/${path}`, ...adminOnly, controller.create(type));
+  router.get(`/${path}`, ...adminOnly, controller.getAll(type));
+  router.get(`/${path}/:id`, ...adminOnly, controller.getOne(type));
+  router.patch(`/${path}/:id`, ...adminOnly, controller.update(type));
 };
 
 registerRoutes("organizations", "organizations");
