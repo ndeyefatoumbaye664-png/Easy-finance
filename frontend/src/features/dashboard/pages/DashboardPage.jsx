@@ -1,3 +1,4 @@
+import { useOutletContext } from "react-router-dom";
 import { BusinessStatus } from "../components/BusinessStatus";
 import { CashFlowCharts } from "../components/CashFlowCharts";
 import { CashSummary } from "../components/CashSummary";
@@ -6,9 +7,11 @@ import { ExpenseCharts } from "../components/ExpenseCharts";
 import { RecentTransactions } from "../components/RecentTransactions";
 
 export function DashboardPage() {
+  const { onNewOperation } = useOutletContext();
+
   return (
     <div className="w-full space-y-5">
-      <DashboardHeader />
+      <DashboardHeader onNewOperation={onNewOperation} />
       <CashSummary />
       <CashFlowCharts />
       <ExpenseCharts />

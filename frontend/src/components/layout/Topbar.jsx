@@ -2,49 +2,74 @@ import { useState } from "react";
 import {
   Bell,
   Building2,
-  Check,
   ChevronDown,
   LogOut,
+  Menu,
   Plus,
   Search,
-  Users,
+  X,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "../ui/Button";
+import { useAuth } from "../../context/AuthContext";
 
-const users = [
-  { name: "Abdoulaye Khouma Diop", role: "Directeur", initials: "AK" },
-  { name: "Aminata Ndiaye", role: "Super utilisateur", initials: "AN" },
-  { name: "Samba Thiam", role: "Responsable", initials: "ST" },
-  { name: "Ndeye Fatou Seck", role: "Assistant", initials: "NF" },
-  { name: "Binta Camara", role: "Assistant", initials: "BC" },
-  { name: "Mariama Ba", role: "Responsable", initials: "MB" },
-  { name: "Mamadou Lamine Sy", role: "Associé", initials: "MS" },
-];
-
-export function Topbar() {
+export function Topbar({
+  onNewOperation,
+  onToggleSidebar,
+  isSidebarOpen = false,
+}) {
   const navigate = useNavigate();
+  const { user, logout } = useAuth();
   const [profileOpen, setProfileOpen] = useState(false);
-  const [selectedUser, setSelectedUser] = useState(users[0]);
-
-  const handleSelectUser = (user) => {
-    setSelectedUser(user);
-    setProfileOpen(false);
+  const name = [user?.firstName, user?.lastName].filter(Boolean).join(" ");
+  const initials = [user?.firstName?.[0], user?.lastName?.[0]]
+    .filter(Boolean)
+    .join("")
+    .toUpperCase();
+  const roleLabels = {
+    admin: "Administrateur",
+    manager: "Responsable",
+    accountant: "Comptable",
+    user: "Utilisateur",
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     setProfileOpen(false);
-    navigate("/login");
+
+    try {
+      await logout();
+      navigate("/login", { replace: true });
+    } catch (error) {
+      navigate("/login", {
+        replace: true,
+        state: {
+          logoutError:
+            error.response?.data?.message ??
+            "La session locale est fermée, mais le serveur n'a pas confirmé la déconnexion.",
+        },
+      });
+    }
   };
 
   return (
     <header
       className={
-        "fixed left-[244px] right-0 top-0 z-40 flex h-16 items-center " +
-        "justify-between border-b border-slate-200 bg-white px-4 md:px-6"
+        "fixed left-0 right-0 top-0 z-40 flex h-16 min-w-0 items-center " +
+        "justify-between gap-2 border-b border-slate-200 bg-white px-3 sm:px-4 md:px-6 lg:left-[244px]"
       }
     >
       <div className="flex min-w-0 flex-1 items-center gap-2">
+        <Button
+          variant="iconOutline"
+          size="icon"
+          aria-label={isSidebarOpen ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-expanded={isSidebarOpen}
+          onClick={onToggleSidebar}
+          className="shrink-0 lg:hidden"
+        >
+          {isSidebarOpen ? <X size={18} /> : <Menu size={18} />}
+        </Button>
+
         <div className="hidden lg:block">
           <Button
             variant="soft"
@@ -71,7 +96,7 @@ export function Topbar() {
           </select>
         </div>
 
-        <div className="hidden sm:block">
+        <div className="hidden shrink-0 sm:block">
           <select
             aria-label="Sélectionner le mois"
             className={
@@ -88,6 +113,17 @@ export function Topbar() {
       </div>
 
       <div className="flex shrink-0 items-center gap-2">
+        <Button
+          variant="iconOutline"
+          size="icon"
+          aria-label="Se déconnecter"
+          title="Se déconnecter"
+          onClick={handleLogout}
+          className="shrink-0 sm:hidden"
+        >
+          <LogOut size={17} />
+        </Button>
+
         <div className="hidden sm:block">
           <Button
             variant="iconOutline"
@@ -131,15 +167,15 @@ export function Topbar() {
               className="flex h-8 w-8 shrink-0 items-center justify-center
                 rounded-full bg-teal-100 text-xs font-bold text-teal-700"
             >
-              {selectedUser.initials}
+              {initials || "U"}
             </span>
 
             <span className="hidden min-w-0 text-left lg:block">
               <span className="block max-w-36 truncate text-xs font-semibold text-slate-800">
-                {selectedUser.name}
+                {name || user?.email}
               </span>
               <span className="block text-[10px] text-slate-400">
-                {selectedUser.role}
+                {roleLabels[user?.role] ?? user?.role}
               </span>
             </span>
 
@@ -166,59 +202,11 @@ export function Topbar() {
               >
                 <div className="border-b border-slate-200 px-4 py-4">
                   <p className="text-sm font-semibold text-slate-800">
-                    {selectedUser.name}
+                    {name || user?.email}
                   </p>
                   <p className="mt-1 text-xs text-slate-500">
-                    akd@volkeno.sn
+                    {user?.email}
                   </p>
-                </div>
-
-                <div className="px-3 py-3">
-                  <div
-                    className="mb-2 flex items-center gap-2 px-2 text-xs
-                      font-semibold text-slate-500"
-                  >
-                    <Users size={14} />
-                    Tester un profil utilisateur (RBAC)
-                  </div>
-
-                  <div className="max-h-60 space-y-1 overflow-y-auto">
-                    {users.map((user) => (
-                      <button
-                        key={user.name}
-                        type="button"
-                        onClick={() => handleSelectUser(user)}
-                        className={`flex w-full items-center justify-between
-                          rounded-lg px-3 py-2.5 text-left transition ${
-                          selectedUser.name === user.name
-                            ? "bg-teal-50 text-teal-700"
-                            : "text-slate-700 hover:bg-slate-50"
-                        }`}
-                      >
-                        <span className="flex items-center gap-2">
-                          <span
-                            className="flex h-7 w-7 items-center justify-center
-                              rounded-full bg-slate-100 text-[10px] font-semibold
-                              text-slate-600"
-                          >
-                            {user.initials}
-                          </span>
-                          <span className="text-xs font-medium">
-                            {user.name}
-                          </span>
-                        </span>
-
-                        <span className="flex items-center gap-1">
-                          <span className="text-[10px] text-slate-400">
-                            {user.role}
-                          </span>
-                          {selectedUser.name === user.name && (
-                            <Check size={13} className="text-teal-600" />
-                          )}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
                 </div>
 
                 <div className="border-t border-slate-200 p-3">
@@ -243,7 +231,8 @@ export function Topbar() {
         <Button
           variant="primary"
           size="toolbar"
-          className="whitespace-nowrap shadow-sm sm:px-4"
+          className="shrink-0 whitespace-nowrap shadow-sm"
+          onClick={onNewOperation}
         >
           <Plus size={16} />
           <span className="hidden sm:inline">Nouvelle opération</span>

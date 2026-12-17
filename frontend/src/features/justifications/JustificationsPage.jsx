@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { PageHeader } from "../../components/ui/PageHeader";
 import {
   Upload,
@@ -10,6 +10,7 @@ import {
   List,
   AlertCircle,
   X,
+  Download,
 } from "lucide-react";
 
 const initialDocuments = [
@@ -49,6 +50,42 @@ const initialDocuments = [
     date: "05/11/2026",
     description: "Loyer bureaux siège Volkeno Sacré-Cœur – 850 000 FCFA",
   },
+  {
+    id: 5,
+    name: "Facture_Senelec_Nov2026.pdf",
+    type: "PDF",
+    size: "275 Ko",
+    category: "Facture",
+    date: "18/11/2026",
+    description: "Facture d'électricité des bureaux – 245 000 FCFA",
+  },
+  {
+    id: 6,
+    name: "Recu_OrangeMoney_Fournitures.png",
+    type: "PNG",
+    size: "142 Ko",
+    category: "Justificatif Wave",
+    date: "16/11/2026",
+    description: "Paiement mobile pour l'achat de fournitures de bureau",
+  },
+  {
+    id: 7,
+    name: "Facture_Internet_Fibre_Oct2026.pdf",
+    type: "PDF",
+    size: "198 Ko",
+    category: "Facture",
+    date: "02/11/2026",
+    description: "Abonnement internet fibre des bureaux – 95 000 FCFA",
+  },
+  {
+    id: 8,
+    name: "Recu_Maintenance_Imprimante.pdf",
+    type: "PDF",
+    size: "220 Ko",
+    category: "Reçu",
+    date: "30/10/2026",
+    description: "Entretien et réparation de l'imprimante du service comptable",
+  },
 ];
 
 const formatSize = (bytes) => {
@@ -64,12 +101,41 @@ export function JustificationsPage() {
   const [view, setView] = useState("grid");
   const [selectedDocument, setSelectedDocument] = useState(null);
   const fileInputRef = useRef(null);
+  const documentsRef = useRef(documents);
+  documentsRef.current = documents;
+
+  useEffect(() => {
+    return () => {
+      documentsRef.current.forEach((document) => {
+        if (document.previewUrl) {
+          URL.revokeObjectURL(document.previewUrl);
+        }
+      });
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!selectedDocument) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setSelectedDocument(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedDocument]);
 
   const filteredDocuments = useMemo(() => {
+    const normalizedSearch = search.trim().toLowerCase();
+
     return documents.filter((document) => {
       const matchesSearch =
-        document.name.toLowerCase().includes(search.toLowerCase()) ||
-        document.description.toLowerCase().includes(search.toLowerCase());
+        !normalizedSearch ||
+        document.name.toLowerCase().includes(normalizedSearch) ||
+        document.description.toLowerCase().includes(normalizedSearch) ||
+        document.category.toLowerCase().includes(normalizedSearch);
 
       const matchesType =
         typeFilter === "all" || document.category === typeFilter;
@@ -86,10 +152,15 @@ export function JustificationsPage() {
       name: file.name,
       type: file.name.split(".").pop().toUpperCase(),
       size: formatSize(file.size),
-      category: file.type.includes("image") ? "Image" : "Document",
+      category: file.type.includes("image")
+        ? "Image"
+        : file.type === "application/pdf"
+          ? "Document PDF"
+          : "Document",
       date: new Date().toLocaleDateString("fr-FR"),
       description: "Nouveau justificatif ajouté à la bibliothèque.",
       file,
+      previewUrl: URL.createObjectURL(file),
     }));
 
     setDocuments((current) => [...newDocuments, ...current]);
@@ -103,6 +174,10 @@ export function JustificationsPage() {
     );
 
     if (confirmed) {
+      const documentToDelete = documents.find((document) => document.id === id);
+      if (documentToDelete?.previewUrl) {
+        URL.revokeObjectURL(documentToDelete.previewUrl);
+      }
       setDocuments((current) => current.filter((document) => document.id !== id));
       setSelectedDocument(null);
     }
@@ -141,9 +216,11 @@ export function JustificationsPage() {
 
       {/* Onglets et affichage */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-slate-100 p-1">
+        <div className="inline-flex flex-wrap items-center gap-1 rounded-lg bg-slate-100 p-1" role="tablist" aria-label="Bibliothèque de justificatifs">
           <button
             type="button"
+            role="tab"
+            aria-selected={activeTab === "library"}
             onClick={() => setActiveTab("library")}
             className={`inline-flex items-center gap-2 rounded-md px-3 py-2 text-xs font-semibold transition ${
               activeTab === "library"
@@ -156,6 +233,8 @@ export function JustificationsPage() {
 
           <button
             type="button"
+            role="tab"
+            aria-selected={activeTab === "missing"}
             onClick={() => setActiveTab("missing")}
             className={`inline-flex items-center gap-2 rounded-md px-3 py-2 text-xs font-medium transition ${
               activeTab === "missing"
@@ -172,6 +251,7 @@ export function JustificationsPage() {
           <button
             type="button"
             aria-label="Affichage en grille"
+            aria-pressed={view === "grid"}
             onClick={() => setView("grid")}
             className={`rounded-md p-2 ${
               view === "grid"
@@ -185,6 +265,7 @@ export function JustificationsPage() {
           <button
             type="button"
             aria-label="Affichage en liste"
+            aria-pressed={view === "list"}
             onClick={() => setView("list")}
             className={`rounded-md p-2 ${
               view === "list"
@@ -207,6 +288,7 @@ export function JustificationsPage() {
             />
             <input
               type="text"
+              aria-label="Rechercher un justificatif"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Rechercher un document..."
@@ -218,6 +300,7 @@ export function JustificationsPage() {
           </div>
 
           <select
+            aria-label="Filtrer par type de document"
             value={typeFilter}
             onChange={(event) => setTypeFilter(event.target.value)}
             className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-teal-500"
@@ -248,12 +331,12 @@ export function JustificationsPage() {
                 key={document.id}
                 className={`rounded-xl border border-slate-200 bg-white p-4 transition hover:border-slate-300 hover:shadow-sm ${
                   view === "list"
-                    ? "flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+                    ? "flex flex-col gap-4 sm:flex-row sm:items-center"
                     : ""
                 }`}
               >
-                <div className="min-w-0 flex-1">
-                  <div className="mb-3 flex items-center justify-between">
+                <div className={`min-w-0 flex-1 ${view === "list" ? "sm:flex sm:items-center sm:gap-4" : ""}`}>
+                  <div className={`mb-3 flex items-center justify-between ${view === "list" ? "sm:mb-0 sm:w-24 sm:shrink-0 sm:flex-col sm:items-start sm:gap-2" : ""}`}>
                     <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-50 text-teal-600">
                       <FileText size={19} />
                     </div>
@@ -279,7 +362,7 @@ export function JustificationsPage() {
                   </p>
                 </div>
 
-                <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 sm:mt-3">
+                <div className={`mt-3 flex items-center justify-between border-t border-slate-100 pt-3 ${view === "list" ? "sm:mt-0 sm:w-32 sm:shrink-0 sm:justify-end sm:gap-2 sm:border-0 sm:pt-0" : ""}`}>
                   <button
                     type="button"
                     onClick={() => setSelectedDocument(document)}
@@ -385,13 +468,35 @@ export function JustificationsPage() {
                 {selectedDocument.description}
               </p>
 
-              {selectedDocument.file &&
-                selectedDocument.file.type.startsWith("image/") && (
+              {selectedDocument.previewUrl &&
+                selectedDocument.file?.type.startsWith("image/") && (
                   <img
-                    src={URL.createObjectURL(selectedDocument.file)}
+                    src={selectedDocument.previewUrl}
                     alt={selectedDocument.name}
                     className="mx-auto mt-5 max-h-64 rounded-lg object-contain"
                   />
+                )}
+
+              {selectedDocument.previewUrl &&
+                selectedDocument.file?.type === "application/pdf" && (
+                  <iframe
+                    title={`Aperçu de ${selectedDocument.name}`}
+                    src={selectedDocument.previewUrl}
+                    className="mt-5 h-[55vh] w-full rounded-lg border border-slate-200 bg-white"
+                  />
+                )}
+
+              {selectedDocument.previewUrl &&
+                !selectedDocument.file?.type.startsWith("image/") &&
+                selectedDocument.file?.type !== "application/pdf" && (
+                  <a
+                    href={selectedDocument.previewUrl}
+                    download={selectedDocument.name}
+                    className="mx-auto mt-5 inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-white"
+                  >
+                    <Download size={15} />
+                    Télécharger le fichier pour l'ouvrir
+                  </a>
                 )}
             </div>
 

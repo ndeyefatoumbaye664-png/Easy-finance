@@ -11,10 +11,10 @@ import {
   ChartNoAxesCombined,
   FileText,
   FileUp,
-  Users,
   Settings,
   RefreshCw,
   ChevronLeft,
+  X,
 } from "lucide-react";
 
 const sections = [
@@ -65,26 +65,11 @@ const sections = [
         label: "Imports",
         icon: FileUp,
       },
-      {
-        to: "/reconciliation",
-        label: "Rapprochement bancaire",
-        icon: RefreshCw,
-      },
-      {
-  to: "/forecast",
-  label: "Trésorerie",
-  icon: TrendingUp,
-},
     ],
   },
   {
     title: "ADMINISTRATION",
     links: [
-      {
-        to: "/administration/users",
-        label: "Utilisateurs",
-        icon: Users,
-      },
       {
         to: "/settings",
         label: "Paramètres",
@@ -94,9 +79,13 @@ const sections = [
   },
 ];
 
-export function Sidebar() {
+export function Sidebar({ isOpen = false, onClose = () => {} }) {
   return (
-<aside className="fixed left-0 top-0 z-50 flex h-screen w-[244px] flex-col border-r border-slate-200 bg-white">
+    <aside
+      className={`fixed left-0 top-0 z-50 flex h-[100dvh] w-[244px] max-w-[85vw] flex-col border-r border-slate-200 bg-white shadow-xl transition-transform duration-200 ease-out lg:shadow-none ${
+        isOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
+      }`}
+    >
       {/* LOGO */}
       <div className="flex h-16 shrink-0 items-center justify-between border-b border-slate-100 px-3">
 
@@ -121,6 +110,15 @@ export function Sidebar() {
             <ChevronLeft size={17} />
           </Button>
         </div>
+        <Button
+          variant="icon"
+          size="icon"
+          aria-label="Fermer le menu"
+          onClick={onClose}
+          className="lg:hidden"
+        >
+          <X size={18} />
+        </Button>
       </div>
 
       {/* NAVIGATION */}
@@ -140,6 +138,7 @@ export function Sidebar() {
                 <NavLink
                   key={to}
                   to={to}
+                  onClick={onClose}
                   className={({ isActive }) =>
                     `group flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-[13px] transition-all duration-200 ${
                       isActive
@@ -173,26 +172,34 @@ export function Sidebar() {
 
       </nav>
 
-      {/* FOOTER */}
-      <div className="shrink-0 border-t border-slate-100 px-3 py-4">
-
-        <div className="mb-3 flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-teal-100 text-xs font-bold text-teal-700">
-            NF
-          </div>
-
-          <div className="min-w-0">
-            <p className="truncate text-xs font-semibold text-slate-700">
-              Administrateur
-            </p>
-
-            <p className="mt-0.5 text-[10px] text-slate-400">
-              Directeur général
-            </p>
-          </div>
-        </div>
-
-        <p className="text-[10px] text-slate-400">
+      <div className="shrink-0 border-t border-slate-200 px-2 pt-3">
+        <NavLink
+          to="/reconciliation"
+          onClick={onClose}
+          className={({ isActive }) =>
+            `group flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-[13px] transition-all duration-200 ${
+              isActive
+                ? "bg-teal-50 font-semibold text-teal-700"
+                : "text-slate-600 hover:bg-slate-50 hover:text-teal-700"
+            }`
+          }
+        >
+          {({ isActive }) => (
+            <>
+              <RefreshCw
+                size={18}
+                strokeWidth={1.8}
+                className={
+                  isActive
+                    ? "shrink-0 text-teal-600"
+                    : "shrink-0 text-slate-500 group-hover:text-teal-600"
+                }
+              />
+              <span className="truncate">Rapprochement bancaire</span>
+            </>
+          )}
+        </NavLink>
+        <p className="px-2 py-3 text-[10px] text-slate-400">
           Prototype V1 · Données fictives
         </p>
       </div>

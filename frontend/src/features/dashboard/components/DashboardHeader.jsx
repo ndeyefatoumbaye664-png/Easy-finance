@@ -2,7 +2,7 @@ import { Download, Plus, RefreshCw } from "lucide-react";
 import { Button } from "../../../components/ui/Button";
 import { PageHeader } from "../../../components/ui/PageHeader";
 
-export function DashboardHeader() {
+export function DashboardHeader({ onNewOperation }) {
   return (
     <PageHeader
       compact
@@ -19,7 +19,7 @@ export function DashboardHeader() {
             <Download size={15} />
             Exporter
           </Button>
-          <Button variant="primary" size="md">
+          <Button variant="primary" size="md" onClick={onNewOperation}>
             <Plus size={16} />
             Nouvelle opération
           </Button>

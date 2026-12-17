@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowLeft,
   Eye,
@@ -8,50 +8,76 @@ import {
   LockKeyhole,
   Mail,
 } from "lucide-react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Button } from "../../../components/ui/Button";
-
-const demoUsers = [
-  ["Abdoulaye Khouma Diop", "Directeur général"],
-  ["Aminata Ndiaye", "Super administrateur"],
-  ["Samba Thiam", "Responsable"],
-  ["Ndeye Fatou Seck", "Assistant"],
-];
+import { useAuth } from "../../../context/AuthContext";
+import { authApi } from "../../../services/api/auth.api";
 
 export function LoginPage() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { login, sessionError } = useAuth();
   const [isForgotPassword, setIsForgotPassword] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [email, setEmail] = useState("akd@volkeno.sn");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState(
+    location.state?.logoutError ?? ""
+  );
+  const [messageType, setMessageType] = useState("error");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleLogin = (event) => {
+  useEffect(() => {
+    if (sessionError) {
+      setMessage(sessionError);
+    }
+  }, [sessionError]);
+
+  const handleLogin = async (event) => {
     event.preventDefault();
     setMessage("");
+    setMessageType("error");
+    setIsSubmitting(true);
 
-    if (!email.trim() || !password.trim()) {
+    try {
+      await login({ email: email.trim().toLowerCase(), password });
+      navigate("/dashboard", { replace: true });
+    } catch (error) {
       setMessage(
-        "Veuillez renseigner votre adresse e-mail et votre mot de passe."
+        error.response?.data?.message ??
+          error.message ??
+          "La connexion a échoué."
       );
-      return;
+    } finally {
+      setIsSubmitting(false);
     }
-
-    setMessage(
-      "La connexion doit être reliée à votre service d'authentification."
-    );
   };
 
-  const handleForgotPassword = (event) => {
+  const handleForgotPassword = async (event) => {
     event.preventDefault();
     setMessage("");
+    setMessageType("error");
+    setIsSubmitting(true);
 
-    if (!email.trim()) {
-      setMessage("Veuillez saisir votre adresse e-mail professionnelle.");
-      return;
+    try {
+      const response = await authApi.forgotPassword({
+        email: email.trim().toLowerCase(),
+      });
+      setMessageType("success");
+      setMessage(
+        response.data?.message ??
+          "Si cette adresse est associée à un compte, un e-mail sera envoyé."
+      );
+    } catch (error) {
+      setMessageType("error");
+      setMessage(
+        error.response?.data?.message ??
+          error.message ??
+          "La demande de réinitialisation a échoué."
+      );
+    } finally {
+      setIsSubmitting(false);
     }
-
-    setMessage(
-      "La demande doit être reliée à votre service de réinitialisation."
-    );
   };
 
   return (
@@ -140,6 +166,7 @@ export function LoginPage() {
                       onClick={() => {
                         setIsForgotPassword(true);
                         setMessage("");
+                        setMessageType("error");
                       }}
                       className="text-xs"
                     >
@@ -157,6 +184,7 @@ export function LoginPage() {
                       id="login-password"
                       type={showPassword ? "text" : "password"}
                       required
+                      autoComplete="current-password"
                       value={password}
                       onChange={(event) => setPassword(event.target.value)}
                       placeholder="Votre mot de passe"
@@ -186,7 +214,11 @@ export function LoginPage() {
                 {message && (
                   <p
                     role="alert"
-                    className="rounded-lg bg-amber-50 p-3 text-xs text-amber-700"
+                    className={`rounded-lg p-3 text-xs ${
+                      messageType === "success"
+                        ? "bg-emerald-50 text-emerald-700"
+                        : "bg-amber-50 text-amber-700"
+                    }`}
                   >
                     {message}
                   </p>
@@ -196,36 +228,16 @@ export function LoginPage() {
                   type="submit"
                   variant="primary"
                   className="h-11 w-full"
+                  disabled={isSubmitting}
                 >
                   <Lock size={16} />
-                  Continuer
+                  {isSubmitting ? "Connexion..." : "Continuer"}
                 </Button>
               </form>
 
-              <div className="my-5 border-t border-slate-200" />
-              <p className="mb-3 text-xs text-slate-500">
-                Comptes de démonstration disponibles :
+              <p className="mt-5 border-t border-slate-200 pt-4 text-xs text-slate-500">
+                Les comptes sont créés par un administrateur.
               </p>
-
-              <div className="space-y-2">
-                {demoUsers.map(([name, role]) => (
-                  <button
-                    type="button"
-                    key={name}
-                    onClick={() => setEmail("akd@volkeno.sn")}
-                    className={
-                      "flex w-full items-center justify-between rounded-lg " +
-                      "border border-slate-200 px-3 py-2 text-left " +
-                      "transition hover:border-teal-300 hover:bg-teal-50"
-                    }
-                  >
-                    <span className="text-xs font-medium text-slate-800">
-                      {name}
-                    </span>
-                    <span className="text-[11px] text-slate-500">{role}</span>
-                  </button>
-                ))}
-              </div>
             </>
           ) : (
             <>
@@ -266,7 +278,11 @@ export function LoginPage() {
                 {message && (
                   <p
                     role="alert"
-                    className="rounded-lg bg-amber-50 p-3 text-xs text-amber-700"
+                    className={`rounded-lg p-3 text-xs ${
+                      messageType === "success"
+                        ? "bg-emerald-50 text-emerald-700"
+                        : "bg-amber-50 text-amber-700"
+                    }`}
                   >
                     {message}
                   </p>
@@ -276,8 +292,9 @@ export function LoginPage() {
                   type="submit"
                   variant="primary"
                   className="w-full"
+                  disabled={isSubmitting}
                 >
-                  Envoyer le lien sécurisé
+                  {isSubmitting ? "Envoi..." : "Envoyer le lien sécurisé"}
                 </Button>
               </form>
 
@@ -288,6 +305,7 @@ export function LoginPage() {
                 onClick={() => {
                   setIsForgotPassword(false);
                   setMessage("");
+                  setMessageType("error");
                 }}
                 className="mt-6 flex w-full items-center justify-center gap-2
                   py-2 text-sm text-slate-500 hover:text-teal-700"
@@ -303,7 +321,7 @@ export function LoginPage() {
           className="mx-auto mt-4 max-w-[390px] text-center text-[11px]
             leading-relaxed text-slate-500"
         >
-          Easy Finance V1 — Prototype fonctionnel avec données fictives.
+          Easy Finance — Accès protégé par authentification.
           Aucun identifiant bancaire ou code PIN Mobile Money n’est jamais
           demandé.
         </p>
